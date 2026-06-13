@@ -1,0 +1,182 @@
+<!doctype html>
+<!-- DKube Design System — foundations gallery. Self-contained: embeds the preview/*.html cards. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>DKube Design System — Foundations</title>
+<link rel="stylesheet" href="colors_and_type.css"/>
+<style>
+  body{margin:0;background:var(--dk-bg-muted);font-family:var(--dk-font-sans);color:var(--dk-fg-1)}
+  .head{max-width:1180px;margin:0 auto;padding:64px 24px 8px}
+  .eyebrow{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dk-brand);margin:0 0 12px}
+  h1{font-family:var(--dk-font-display);font-weight:700;letter-spacing:-.025em;font-size:clamp(40px,6vw,64px);line-height:1.05;margin:0;color:var(--dk-fg)}
+  .lede{font-size:20px;line-height:1.6;color:var(--dk-fg-1);max-width:60ch;margin:16px 0 0}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 24px 96px}
+  .grp{margin-top:56px}
+  .grp-title{font-family:var(--dk-font-display);font-weight:600;font-size:24px;color:var(--dk-fg);margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--dk-border)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+  .card{margin:0;background:var(--dk-white);border:1px solid var(--dk-border);border-radius:var(--dk-radius-lg);overflow:hidden;box-shadow:var(--dk-shadow-sm);transition:box-shadow .24s,border-color .24s}
+  .card:hover{box-shadow:var(--dk-shadow-md);border-color:var(--dk-border-brand)}
+  .frame{overflow:hidden;border-bottom:1px solid var(--dk-border);background:var(--dk-white)}
+  figcaption{padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+  .cn{font-weight:600;font-size:15px;color:var(--dk-fg)}
+  .cs{font-size:13px;color:var(--dk-fg-2);line-height:1.4}
+  .back{display:inline-block;margin-top:24px;font-size:14px;font-weight:600;color:var(--dk-brand)}
+</style>
+</head>
+<body>
+  <div class="head">
+    <p class="eyebrow">DKube Design System 2.0</p>
+    <h1>Foundations.</h1>
+    <p class="lede">Color, type, spacing, radius, shadow and component tokens — derived from the dkube.io brand mark. Every swatch below is a live render of the design-system preview cards.</p>
+    <a class="back" href="index.html">← Back to all surfaces</a>
+  </div>
+  <div class="wrap">
+    <section class="grp">
+      <h2 class="grp-title">Colors</h2>
+      <div class="grid">
+      <figure class="card">
+        <div class="frame" style="height:117px">
+          <iframe loading="lazy" src="preview/colors-brand.html" width="700" height="150"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:150px"></iframe>
+        </div>
+        <figcaption><span class="cn">Brand colors</span><span class="cs">Purple scale, brand 700 #7660A8</span></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="frame" style="height:110px">
+          <iframe loading="lazy" src="preview/colors-neutrals.html" width="700" height="140"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:140px"></iframe>
+        </div>
+        <figcaption><span class="cn">Neutral colors</span><span class="cs">Ink to white, gray-300 from logo plinth</span></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="frame" style="height:102px">
+          <iframe loading="lazy" src="preview/colors-semantic.html" width="700" height="130"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:130px"></iframe>
+        </div>
+        <figcaption><span class="cn">Semantic colors</span><span class="cs">Status pairs — fg + bg</span></figcaption>
+      </figure>
+      </div>
+    </section>
+    <section class="grp">
+      <h2 class="grp-title">Type</h2>
+      <div class="grid">
+      <figure class="card">
+        <div class="frame" style="height:179px">
+          <iframe loading="lazy" src="preview/type-body.html" width="700" height="230"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:230px"></iframe>
+        </div>
+        <figcaption><span class="cn">Body &amp; meta</span><span class="cs">Lead, body, meta, caption, code</span></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="frame" style="height:140px">
+          <iframe loading="lazy" src="preview/type-display.html" width="700" height="180"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:180px"></iframe>
+        </div>
+        <figcaption><span class="cn">Display type</span><span class="cs">Hero H1 + lead — Manrope (substituted)</span></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="frame" style="height:179px">
+          <iframe loading="lazy" src="preview/type-headings.html" width="700" height="230"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:230px"></iframe>
+        </div>
+        <figcaption><span class="cn">Headings</span><span class="cs">H2–H5 hierarchy</span></figcaption>
+      </figure>
+      </div>
+    </section>
+    <section class="grp">
+      <h2 class="grp-title">Components</h2>
+      <div class="grid">
+      <figure class="card">
+        <div class="frame" style="height:94px">
+          <iframe loading="lazy" src="preview/components-buttons.html" width="700" height="120"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:120px"></iframe>
+        </div>
+        <figcaption><span class="cn">Buttons</span><span class="cs">Primary pill, secondary outline, ghost</span></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="frame" style="height:264px">
+          <iframe loading="lazy" src="preview/components-card.html" width="700" height="340"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:340px"></iframe>
+        </div>
+        <figcaption><span class="cn">Blueprint card</span><span class="cs">Image + tags + title + CTA</span></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="frame" style="height:79px">
+          <iframe loading="lazy" src="preview/components-chips.html" width="700" height="100"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:100px"></iframe>
+        </div>
+        <figcaption><span class="cn">Chips &amp; tags</span><span class="cs">Brand, neutral, status</span></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="frame" style="height:164px">
+          <iframe loading="lazy" src="preview/components-input.html" width="700" height="210"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:210px"></iframe>
+        </div>
+        <figcaption><span class="cn">Input field</span><span class="cs">Text input with focus ring</span></figcaption>
+      </figure>
+      </div>
+    </section>
+    <section class="grp">
+      <h2 class="grp-title">Brand</h2>
+      <div class="grid">
+      <figure class="card">
+        <div class="frame" style="height:86px">
+          <iframe loading="lazy" src="preview/brand-customers.html" width="700" height="110"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:110px"></iframe>
+        </div>
+        <figcaption><span class="cn">Customer trust strip</span><span class="cs">Desaturated logo marquee</span></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="frame" style="height:94px">
+          <iframe loading="lazy" src="preview/brand-icons.html" width="700" height="120"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:120px"></iframe>
+        </div>
+        <figcaption><span class="cn">Iconography</span><span class="cs">Site icons + social glyphs</span></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="frame" style="height:164px">
+          <iframe loading="lazy" src="preview/brand-imagery.html" width="700" height="210"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:210px"></iframe>
+        </div>
+        <figcaption><span class="cn">Imagery tone</span><span class="cs">Warm, photographic, daylight</span></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="frame" style="height:94px">
+          <iframe loading="lazy" src="preview/brand-logo.html" width="700" height="120"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:120px"></iframe>
+        </div>
+        <figcaption><span class="cn">Logo</span><span class="cs">Cube mark + wordmark</span></figcaption>
+      </figure>
+      </div>
+    </section>
+    <section class="grp">
+      <h2 class="grp-title">Spacing</h2>
+      <div class="grid">
+      <figure class="card">
+        <div class="frame" style="height:110px">
+          <iframe loading="lazy" src="preview/radii.html" width="700" height="140"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:140px"></iframe>
+        </div>
+        <figcaption><span class="cn">Radii</span><span class="cs">xs–2xl + pill (CTA buttons)</span></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="frame" style="height:117px">
+          <iframe loading="lazy" src="preview/shadows.html" width="700" height="150"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:150px"></iframe>
+        </div>
+        <figcaption><span class="cn">Shadows</span><span class="cs">Soft neutral elevation + brand CTA</span></figcaption>
+      </figure>
+      <figure class="card">
+        <div class="frame" style="height:110px">
+          <iframe loading="lazy" src="preview/spacing-scale.html" width="700" height="140"
+                  style="transform:scale(0.7714);transform-origin:top left;border:0;width:700px;height:140px"></iframe>
+        </div>
+        <figcaption><span class="cn">Spacing scale</span><span class="cs">4px base — 1, 2, 3, 4, 6, 8, 12, 16, 20</span></figcaption>
+      </figure>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

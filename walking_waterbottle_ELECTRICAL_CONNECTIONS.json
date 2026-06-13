@@ -1,0 +1,385 @@
+[
+  {
+    "type": "power",
+    "label": "Battery to Charger IN+",
+    "source": "lipo_battery",
+    "target": "charging_module",
+    "current": "1A",
+    "voltage": "3.7V"
+  },
+  {
+    "type": "power",
+    "label": "Battery to Charger IN-",
+    "source": "lipo_battery",
+    "target": "charging_module",
+    "current": "1A",
+    "voltage": "3.7V"
+  },
+  {
+    "type": "power",
+    "label": "Charger OUT+ to Step-Up VIN+",
+    "source": "charging_module",
+    "target": "step_up_converter",
+    "current": "1A",
+    "voltage": "3.7V"
+  },
+  {
+    "type": "power",
+    "label": "Charger OUT- to Step-Up VIN-",
+    "source": "charging_module",
+    "target": "step_up_converter",
+    "current": "1A",
+    "voltage": "3.7V"
+  },
+  {
+    "type": "power",
+    "label": "Step-Up VOUT+ to Main Controller VIN",
+    "source": "step_up_converter",
+    "target": "main_controller",
+    "current": "500mA",
+    "voltage": "5V"
+  },
+  {
+    "type": "power",
+    "label": "Step-Up VOUT- to Main Controller GND",
+    "source": "step_up_converter",
+    "target": "main_controller",
+    "current": "500mA",
+    "voltage": "5V"
+  },
+  {
+    "type": "power",
+    "label": "Step-Up VOUT+ to Motor Driver VCC",
+    "source": "step_up_converter",
+    "target": "motor_driver_pca9685",
+    "current": "100mA",
+    "voltage": "5V"
+  },
+  {
+    "type": "power",
+    "label": "Step-Up VOUT- to Motor Driver GND",
+    "source": "step_up_converter",
+    "target": "motor_driver_pca9685",
+    "current": "100mA",
+    "voltage": "5V"
+  },
+  {
+    "type": "power",
+    "label": "Step-Up VOUT+ to Motor Driver V+ (Servo Power)",
+    "source": "step_up_converter",
+    "target": "motor_driver_pca9685",
+    "current": "2A",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Step-Up VOUT+ to Ultrasonic VCC",
+    "source": "step_up_converter",
+    "target": "ultrasonic_front",
+    "current": "20mA",
+    "voltage": "5V"
+  },
+  {
+    "type": "power",
+    "label": "Step-Up VOUT- to Ultrasonic GND",
+    "source": "step_up_converter",
+    "target": "ultrasonic_front",
+    "current": "20mA",
+    "voltage": "5V"
+  },
+  {
+    "type": "power",
+    "label": "Step-Up VOUT+ to Water Level Sensor VCC",
+    "source": "step_up_converter",
+    "target": "water_level_sensor",
+    "current": "10mA",
+    "voltage": "5V"
+  },
+  {
+    "type": "power",
+    "label": "Step-Up VOUT- to Water Level Sensor GND",
+    "source": "step_up_converter",
+    "target": "water_level_sensor",
+    "current": "10mA",
+    "voltage": "5V"
+  },
+  {
+    "type": "power",
+    "label": "Step-Up VOUT+ to RTC VCC",
+    "source": "step_up_converter",
+    "target": "rtc_module",
+    "current": "5mA",
+    "voltage": "5V"
+  },
+  {
+    "type": "power",
+    "label": "Step-Up VOUT- to RTC GND",
+    "source": "step_up_converter",
+    "target": "rtc_module",
+    "current": "5mA",
+    "voltage": "5V"
+  },
+  {
+    "type": "data",
+    "label": "MCU SDA to Motor Driver SDA",
+    "source": "main_controller",
+    "target": "motor_driver_pca9685",
+    "protocol": "i2c",
+    "sourcePin": "SDA",
+    "targetPin": "SDA"
+  },
+  {
+    "type": "data",
+    "label": "MCU SCL to Motor Driver SCL",
+    "source": "main_controller",
+    "target": "motor_driver_pca9685",
+    "protocol": "i2c",
+    "sourcePin": "SCL",
+    "targetPin": "SCL"
+  },
+  {
+    "type": "data",
+    "label": "Motor Driver to FL Hip Servo PWM",
+    "source": "motor_driver_pca9685",
+    "target": "fl_hip_servo",
+    "protocol": "pwm",
+    "sourcePin": "PWM0",
+    "targetPin": "PWM"
+  },
+  {
+    "type": "data",
+    "label": "Motor Driver to FL Knee Servo PWM",
+    "source": "motor_driver_pca9685",
+    "target": "fl_knee_servo",
+    "protocol": "pwm",
+    "sourcePin": "PWM1",
+    "targetPin": "PWM"
+  },
+  {
+    "type": "data",
+    "label": "Motor Driver to FR Hip Servo PWM",
+    "source": "motor_driver_pca9685",
+    "target": "fr_hip_servo",
+    "protocol": "pwm",
+    "sourcePin": "PWM2",
+    "targetPin": "PWM"
+  },
+  {
+    "type": "data",
+    "label": "Motor Driver to FR Knee Servo PWM",
+    "source": "motor_driver_pca9685",
+    "target": "fr_knee_servo",
+    "protocol": "pwm",
+    "sourcePin": "PWM3",
+    "targetPin": "PWM"
+  },
+  {
+    "type": "data",
+    "label": "Motor Driver to BL Hip Servo PWM",
+    "source": "motor_driver_pca9685",
+    "target": "bl_hip_servo",
+    "protocol": "pwm",
+    "sourcePin": "PWM4",
+    "targetPin": "PWM"
+  },
+  {
+    "type": "data",
+    "label": "Motor Driver to BL Knee Servo PWM",
+    "source": "motor_driver_pca9685",
+    "target": "bl_knee_servo",
+    "protocol": "pwm",
+    "sourcePin": "PWM5",
+    "targetPin": "PWM"
+  },
+  {
+    "type": "data",
+    "label": "Motor Driver to BR Hip Servo PWM",
+    "source": "motor_driver_pca9685",
+    "target": "br_hip_servo",
+    "protocol": "pwm",
+    "sourcePin": "PWM6",
+    "targetPin": "PWM"
+  },
+  {
+    "type": "data",
+    "label": "Motor Driver to BR Knee Servo PWM",
+    "source": "motor_driver_pca9685",
+    "target": "br_knee_servo",
+    "protocol": "pwm",
+    "sourcePin": "PWM7",
+    "targetPin": "PWM"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver V+ to FL Hip Servo VCC",
+    "source": "motor_driver_pca9685",
+    "target": "fl_hip_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver GND to FL Hip Servo GND",
+    "source": "motor_driver_pca9685",
+    "target": "fl_hip_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver V+ to FL Knee Servo VCC",
+    "source": "motor_driver_pca9685",
+    "target": "fl_knee_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver GND to FL Knee Servo GND",
+    "source": "motor_driver_pca9685",
+    "target": "fl_knee_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver V+ to FR Hip Servo VCC",
+    "source": "motor_driver_pca9685",
+    "target": "fr_hip_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver GND to FR Hip Servo GND",
+    "source": "motor_driver_pca9685",
+    "target": "fr_hip_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver V+ to FR Knee Servo VCC",
+    "source": "motor_driver_pca9685",
+    "target": "fr_knee_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver GND to FR Knee Servo GND",
+    "source": "motor_driver_pca9685",
+    "target": "fr_knee_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver V+ to BL Hip Servo VCC",
+    "source": "motor_driver_pca9685",
+    "target": "bl_hip_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver GND to BL Hip Servo GND",
+    "source": "motor_driver_pca9685",
+    "target": "bl_hip_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver V+ to BL Knee Servo VCC",
+    "source": "motor_driver_pca9685",
+    "target": "bl_knee_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver GND to BL Knee Servo GND",
+    "source": "motor_driver_pca9685",
+    "target": "bl_knee_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver V+ to BR Hip Servo VCC",
+    "source": "motor_driver_pca9685",
+    "target": "br_hip_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver GND to BR Hip Servo GND",
+    "source": "motor_driver_pca9685",
+    "target": "br_hip_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver V+ to BR Knee Servo VCC",
+    "source": "motor_driver_pca9685",
+    "target": "br_knee_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "power",
+    "label": "Motor Driver GND to BR Knee Servo GND",
+    "source": "motor_driver_pca9685",
+    "target": "br_knee_servo",
+    "current": "500mA",
+    "voltage": "6V"
+  },
+  {
+    "type": "data",
+    "label": "MCU GPIO to Ultrasonic Trig",
+    "source": "main_controller",
+    "target": "ultrasonic_front",
+    "protocol": "gpio",
+    "sourcePin": "GPIO0",
+    "targetPin": "Trig"
+  },
+  {
+    "type": "data",
+    "label": "MCU GPIO to Ultrasonic Echo",
+    "source": "main_controller",
+    "target": "ultrasonic_front",
+    "protocol": "gpio",
+    "sourcePin": "GPIO1",
+    "targetPin": "Echo"
+  },
+  {
+    "type": "data",
+    "label": "MCU GPIO to Water Level Sensor OUT",
+    "source": "main_controller",
+    "target": "water_level_sensor",
+    "protocol": "analog",
+    "sourcePin": "GPIO2",
+    "targetPin": "OUT"
+  },
+  {
+    "type": "data",
+    "label": "MCU SDA to RTC SDA",
+    "source": "main_controller",
+    "target": "rtc_module",
+    "protocol": "i2c",
+    "sourcePin": "SDA",
+    "targetPin": "SDA"
+  },
+  {
+    "type": "data",
+    "label": "MCU SCL to RTC SCL",
+    "source": "main_controller",
+    "target": "rtc_module",
+    "protocol": "i2c",
+    "sourcePin": "SCL",
+    "targetPin": "SCL"
+  }
+]

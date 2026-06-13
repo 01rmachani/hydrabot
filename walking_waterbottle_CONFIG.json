@@ -1,0 +1,3093 @@
+{
+  "plan": "- Microcontroller (ESP32 or Arduino Nano) for control and scheduling.\n- Small geared DC motors (x4-x6) or micro servo motors for walking mechanism, with motor drivers.\n- Ultrasonic or capacitive water level sensor to detect water presence.\n- Timekeeping module (RTC) or Wi-Fi connectivity for timed reminders.\n- Rechargeable LiPo battery and charging circuit.\n- Custom 3D-printed articulated legs, bottle holder, and chassis/enclosure for electronics.\n- Standard water bottle (user provided).",
+  "nodes": [
+    {
+      "id": "main_controller",
+      "name": "Main Controller",
+      "pins": [
+        "GPIO",
+        "3V3",
+        "GND",
+        "VIN",
+        "TX",
+        "RX",
+        "EN"
+      ],
+      "type": "mcu",
+      "partId": "abab37bb-d5cc-4e9b-99cb-fdb29eb128c9",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=ESP32-WROOM-32D+Development+Board&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/51FVGNau+6L._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "Type",
+            "value": "Transceiver; 802.11 b/g/n (Wi-Fi, WiFi, WLAN), Bluetooth® Smart Ready 4.x Dual Mode (BLE)"
+          },
+          {
+            "label": "pins",
+            "value": "GPIO16,GPIO17,GPIO18,GPIO19,GPIO21,GPIO22,GPIO23,GPIO25,GPIO26,GPIO27,3V3,5V,GND"
+          },
+          {
+            "label": "Contents",
+            "value": "Board(s)"
+          },
+          {
+            "label": "Frequency",
+            "value": "2.4GHz"
+          },
+          {
+            "label": "Antenna Type",
+            "value": "-"
+          },
+          {
+            "label": "Utilized IC / Part",
+            "value": "ESP-WROOM-32"
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.adafruit.com/product/5029",
+            "price": "$18.5",
+            "vendor": "Adafruit"
+          },
+          {
+            "url": "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-DEVKITC-32D/9356990",
+            "price": "$15",
+            "vendor": "DigiKey"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B08D5ZD528?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$16.79",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005007096886808.html?pdp_npi=6%40dis%21USD%2111.25%215.62%21%21%2176.30%2138.15%21%40214114e317793253327663220e1277%2112000057697399037%21affd%21%21%21%211%210%21",
+            "price": "$5.62",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0CR5Y2JVD?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$16.59",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B08M5Q1DZF?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$17.99",
+            "vendor": "Amazon"
+          }
+        ],
+        "datasheetUrl": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32d_esp32-wroom-32u_datasheet_en.pdf"
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B08D5ZD528?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "52x28x15mm",
+      "description": "EVAL BOARD FOR ESP-WROOM-32",
+      "productName": "ESP32-WROOM-32D Development Board",
+      "purchaseUrl": "https://www.digikey.com/en/products/result?keywords=ESP32-WROOM-32D+Development+Board",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxR6vbyXY2ppL9ObRmYh4w4AK032f6bBm9NDrp62dnlrDQlnlop8wQc5bP4qXfeJ276Yek60BQaZDYxId5Ukphk7sJJODgS1isRhZwKXDxwwiDFyENTPU35PqQK8lkODm1HaTad4RY4cP1wl45WTeh4RlPsVUHy4VlZIc1wB2PtjlQuLRD9hen7MaRbZW4t6zXUfC9bGHFbOF2gFiVJefzCXxYaTVzAVLAUvLSHkbqyQnqrFk1uqwOrOEbNP1LnoiHms9bNBTW9BnmuZ44dVxgrvfnPRrtF1DzjkV2MH7aZGrCLMYBexygMLfan7wIJiUJp4eIOAU63ETQxHQnhQQvMDIqXUQpIHv7ZeJ0RbYR4h6ZSCgjbqlf53uzTimPSlFbe9eC1rCOfbX7oPNipLwACODeOTiaCIO3enuw0oxwosWlviDGwFcQqVRTXhsNeyocPqKgRBrbSMdVuP2Ge1Q2IaEEkhh50Eg8BKvlCGSy32SrGjbmQcul0fMiQX1jWAuMkblVsvgxVG3UGecyBxwSKIQHPNhkDKAt2fnBrwReTsvwTT4maM3YA81857bt5dxvTzGWY6rbUnKbimW7cicOckKZZCq98HTyBfP4F2eHEUDXULYIyGjYr3bIldY9Oj4JLz05rZ5bvXrjNOlBdrQhrjV",
+      "estimatedCost": 7.5
+    },
+    {
+      "id": "motor_driver_pca9685",
+      "name": "Servo Motor Driver",
+      "pins": [
+        "VCC",
+        "GND",
+        "SDA",
+        "SCL",
+        "V+",
+        "OE"
+      ],
+      "type": "module",
+      "partId": "54d0a1f7-d7cd-4f48-a81f-e173f86959f2",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=PCA9685+16-channel+Servo+Driver&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/51N+vV0Hd5L._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "I2C,Power In,Servo Out"
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B0CRV3MK14?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$12.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005012172897708.html?pdp_npi=6%40dis%21USD%2121.74%2110.87%21%21%21147.10%2173.55%21%4021013cc017794246837935494e103e%2112000057698578786%21affd%21%21%21%211%210%21",
+            "price": "$10.87",
+            "vendor": "AliExpress"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0CRV3MK14?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "62x25x12mm",
+      "description": "16-channel PWM servo driver for controlling the snake robot's articulation.",
+      "productName": "PCA9685 16-channel Servo Driver",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRMSuW3XfF41Mu3hAm7NzJ4OvAl5UX0ONiGspRtuTWAZDLNuybyRPymUxVvznmGnzGOzprDTOT1kroyCzlnLFB16kVtinX2tpkkjPxQWKtuOLx59VuiTQxtf9bRGRCF9eGY8PLipkm3H7CMlk3TD51AubyN4c3IdVnTdSBxYnOdyRIxAbffFsdsGq712kUl9sVLG2UI9lsKOfZ3PabQlJ25nAk77I75naAUaGj2fVUI9IkGn4RmymZOAo51UQ5rtK0ZzQ6jKiUswjDAME9dcmgqIq2aYK9EyHUOSb20gwXWQPQRA2PGxEJPM5KpxBEtASZzbBfew9K4s8Qs3jpqxOBvGcz0Rg2vHcI6RHYJKJFEH5cebhsy94CbOr2IeymiIBAFDf8xzglRpVuMCjtvUTURSbSOVG92shez37C1kUyte3aalYOdOwAXsRS8ElqCLdYmwizL3OvcXtOFWbKPFapzqmPdMasM9PJYfEWqItrggVVezYlv7vz4ZXMHgflrhVijpiA6xII3jJCW8ayqljVHMUSclwNzETonrjD4mfQ4arUSl40QIFhlKx0uplIOM8c2yUfBcQQQ765L1yb6BPmpurCojkcdEjvNKvrXuAI5hu1W5cNa2qYVFx36DoMBqfdIcdWKPkPGbzgqRFj93wz5D",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRMSuW3XfF41Mu3hAm7NzJ4OvAl5UX0ONiGspRtuTWAZDLNuybyRPymUxVvznmGnzGOzprDTOT1kroyCzlnLFB16kVtinX2tpkkjPxQWKtuOLx59VuiTQxtf9bRGRCF9eGY8PLipkm3H7CMlk3TD51AubyN4c3IdVnTdSBxYnOdyRIxAbffFsdsGq712kUl9sVLG2UI9lsKOfZ3PabQlJ25nAk77I75naAUaGj2fVUI9IkGn4RmymZOAo51UQ5rtK0ZzQ6jKiUswjDAME9dcmgqIq2aYK9EyHUOSb20gwXWQPQRA2PGxEJPM5KpxBEtASZzbBfew9K4s8Qs3jpqxOBvGcz0Rg2vHcI6RHYJKJFEH5cebhsy94CbOr2IeymiIBAFDf8xzglRpVuMCjtvUTURSbSOVG92shez37C1kUyte3aalYOdOwAXsRS8ElqCLdYmwizL3OvcXtOFWbKPFapzqmPdMasM9PJYfEWqItrggVVezYlv7vz4ZXMHgflrhVijpiA6xII3jJCW8ayqljVHMUSclwNzETonrjD4mfQ4arUSl40QIFhlKx0uplIOM8c2yUfBcQQQ765L1yb6BPmpurCojkcdEjvNKvrXuAI5hu1W5cNa2qYVFx36DoMBqfdIcdWKPkPGbzgqRFj93wz5D",
+      "estimatedCost": 5
+    },
+    {
+      "id": "fl_hip_servo",
+      "name": "Front-Left Hip Servo",
+      "pins": [
+        "PWM",
+        "VCC",
+        "GND"
+      ],
+      "type": "actuator",
+      "partId": "fa7c42c2-f7e1-4aac-8bc3-d33b66ad3ffc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=SG90+Micro+Servo+Motor&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://cdn-shop.adafruit.com/640x480/2941-00.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "VCC,GND,Signal"
+          },
+          {
+            "label": "weight",
+            "value": "9g"
+          },
+          {
+            "label": "gear_type",
+            "value": "Nylon gears"
+          },
+          {
+            "label": "idle_current",
+            "value": "~10mA"
+          },
+          {
+            "label": "stall_torque",
+            "value": "1.8 kg-cm"
+          },
+          {
+            "label": "stall_current",
+            "value": "Up to 360mA"
+          },
+          {
+            "label": "required_pulse",
+            "value": "3.3 ~ 5 Volt Peak to Peak Square Wave"
+          },
+          {
+            "label": "rotation_angle",
+            "value": "180 degrees (90 degrees in each direction)"
+          },
+          {
+            "label": "dimensions_lxwxh",
+            "value": "22.8mm x 12.2mm x 28.5mm"
+          },
+          {
+            "label": "operating_current",
+            "value": "100mA - 250mA"
+          },
+          {
+            "label": "operating_voltage",
+            "value": "4.8V - 6V DC"
+          },
+          {
+            "label": "working_frequency",
+            "value": "1520μs / 50hz"
+          },
+          {
+            "label": "operating_speed_6v",
+            "value": "0.13 Sec/60 Degrees"
+          },
+          {
+            "label": "operating_speed_4_8v",
+            "value": "0.15 Sec/60 Degrees"
+          }
+        ],
+        "examples": [
+          {
+            "url": "https://mschoeffler.com/2017/09/25/tutorial-how-to-control-a-servo-motor-sg90-with-the-arduino-uno/",
+            "title": "Tutorial: How to control a servo motor (SG90) with the Arduino Uno",
+            "description": "Demonstrates wiring and basic code for controlling an SG90 servo with an Arduino Uno using PWM signals."
+          },
+          {
+            "url": "https://lastminuteengineers.com/servo-motor-arduino-tutorial/",
+            "title": "How Servo Motor Works & Interface It With Arduino",
+            "description": "Provides an in-depth explanation of servo motor operation and a tutorial for interfacing the SG90 with Arduino."
+          },
+          {
+            "url": "https://arduinoexpert.com/blog/how-to-use-sg90-servo-motor-with-arduino/",
+            "title": "How to use Sg90 Servo Motor with Arduino",
+            "description": "Offers a complete tutorial with wiring diagrams, sample code, and beginner-friendly explanations for Arduino users."
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$7.98",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005007173214082.html?pdp_npi=6%40dis%21USD%212.28%212.24%21%21%2115.48%2115.20%21%402140d36117793270773366748e0de9%2112000039699110343%21affd%21%21%21%211%210%21",
+            "price": "$2.24",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "price": "$3.5",
+            "vendor": "Adafruit"
+          }
+        ],
+        "cadFileUrls": [
+          {
+            "url": "https://www.stlfinder.com/3dmodels/tower-pro-sg90/",
+            "label": "STEP file (SG90)"
+          }
+        ],
+        "alternatives": [
+          {
+            "name": "TowerPro MG90S",
+            "reason": "Metal geared version for higher durability and slightly better performance, often pin-compatible."
+          },
+          {
+            "name": "FS90 Micro Servo",
+            "reason": "A common alternative with similar size and functionality, though some variants may have a 120-degree operating angle."
+          }
+        ],
+        "datasheetUrl": "http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf",
+        "documentationUrls": [
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "title": "Product Page (Adafruit)"
+          },
+          {
+            "url": "https://manuals.plus/asin/B0BB6FNF97",
+            "title": "SG90 Micro Servo Motor User Manual"
+          },
+          {
+            "url": "https://stufin.in/V/documentation_main?documentation_id=2143",
+            "title": "SG90 Micro Servo Motor Documentation (Stufin)"
+          },
+          {
+            "url": "https://robocraze.com/blogs/post/all-about-servo-motor-sg90",
+            "title": "SG90 Servo Motor – Specs, Wiring and Projects (Robocraze)"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "23x12x29mm",
+      "description": "Small and lightweight servo motor, commonly used for steering in small robots.",
+      "productName": "SG90 Micro Servo Motor",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "estimatedCost": 2.5
+    },
+    {
+      "id": "fl_knee_servo",
+      "name": "Front-Left Knee Servo",
+      "pins": [
+        "PWM",
+        "VCC",
+        "GND"
+      ],
+      "type": "actuator",
+      "partId": "fa7c42c2-f7e1-4aac-8bc3-d33b66ad3ffc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=SG90+Micro+Servo+Motor&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://cdn-shop.adafruit.com/640x480/2941-00.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "VCC,GND,Signal"
+          },
+          {
+            "label": "weight",
+            "value": "9g"
+          },
+          {
+            "label": "gear_type",
+            "value": "Nylon gears"
+          },
+          {
+            "label": "idle_current",
+            "value": "~10mA"
+          },
+          {
+            "label": "stall_torque",
+            "value": "1.8 kg-cm"
+          },
+          {
+            "label": "stall_current",
+            "value": "Up to 360mA"
+          },
+          {
+            "label": "required_pulse",
+            "value": "3.3 ~ 5 Volt Peak to Peak Square Wave"
+          },
+          {
+            "label": "rotation_angle",
+            "value": "180 degrees (90 degrees in each direction)"
+          },
+          {
+            "label": "dimensions_lxwxh",
+            "value": "22.8mm x 12.2mm x 28.5mm"
+          },
+          {
+            "label": "operating_current",
+            "value": "100mA - 250mA"
+          },
+          {
+            "label": "operating_voltage",
+            "value": "4.8V - 6V DC"
+          },
+          {
+            "label": "working_frequency",
+            "value": "1520μs / 50hz"
+          },
+          {
+            "label": "operating_speed_6v",
+            "value": "0.13 Sec/60 Degrees"
+          },
+          {
+            "label": "operating_speed_4_8v",
+            "value": "0.15 Sec/60 Degrees"
+          }
+        ],
+        "examples": [
+          {
+            "url": "https://mschoeffler.com/2017/09/25/tutorial-how-to-control-a-servo-motor-sg90-with-the-arduino-uno/",
+            "title": "Tutorial: How to control a servo motor (SG90) with the Arduino Uno",
+            "description": "Demonstrates wiring and basic code for controlling an SG90 servo with an Arduino Uno using PWM signals."
+          },
+          {
+            "url": "https://lastminuteengineers.com/servo-motor-arduino-tutorial/",
+            "title": "How Servo Motor Works & Interface It With Arduino",
+            "description": "Provides an in-depth explanation of servo motor operation and a tutorial for interfacing the SG90 with Arduino."
+          },
+          {
+            "url": "https://arduinoexpert.com/blog/how-to-use-sg90-servo-motor-with-arduino/",
+            "title": "How to use Sg90 Servo Motor with Arduino",
+            "description": "Offers a complete tutorial with wiring diagrams, sample code, and beginner-friendly explanations for Arduino users."
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$7.98",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005007173214082.html?pdp_npi=6%40dis%21USD%212.28%212.24%21%21%2115.48%2115.20%21%402140d36117793270773366748e0de9%2112000039699110343%21affd%21%21%21%211%210%21",
+            "price": "$2.24",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "price": "$3.5",
+            "vendor": "Adafruit"
+          }
+        ],
+        "cadFileUrls": [
+          {
+            "url": "https://www.stlfinder.com/3dmodels/tower-pro-sg90/",
+            "label": "STEP file (SG90)"
+          }
+        ],
+        "alternatives": [
+          {
+            "name": "TowerPro MG90S",
+            "reason": "Metal geared version for higher durability and slightly better performance, often pin-compatible."
+          },
+          {
+            "name": "FS90 Micro Servo",
+            "reason": "A common alternative with similar size and functionality, though some variants may have a 120-degree operating angle."
+          }
+        ],
+        "datasheetUrl": "http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf",
+        "documentationUrls": [
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "title": "Product Page (Adafruit)"
+          },
+          {
+            "url": "https://manuals.plus/asin/B0BB6FNF97",
+            "title": "SG90 Micro Servo Motor User Manual"
+          },
+          {
+            "url": "https://stufin.in/V/documentation_main?documentation_id=2143",
+            "title": "SG90 Micro Servo Motor Documentation (Stufin)"
+          },
+          {
+            "url": "https://robocraze.com/blogs/post/all-about-servo-motor-sg90",
+            "title": "SG90 Servo Motor – Specs, Wiring and Projects (Robocraze)"
+          }
+        ]
+      },
+      "dimensions": "23x12x29mm",
+      "description": "Small and lightweight servo motor, commonly used for steering in small robots.",
+      "productName": "SG90 Micro Servo Motor",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "estimatedCost": 2.5,
+      "amazonUrl": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1"
+    },
+    {
+      "id": "fr_hip_servo",
+      "name": "Front-Right Hip Servo",
+      "pins": [
+        "PWM",
+        "VCC",
+        "GND"
+      ],
+      "type": "actuator",
+      "partId": "fa7c42c2-f7e1-4aac-8bc3-d33b66ad3ffc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=SG90+Micro+Servo+Motor&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://cdn-shop.adafruit.com/640x480/2941-00.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "VCC,GND,Signal"
+          },
+          {
+            "label": "weight",
+            "value": "9g"
+          },
+          {
+            "label": "gear_type",
+            "value": "Nylon gears"
+          },
+          {
+            "label": "idle_current",
+            "value": "~10mA"
+          },
+          {
+            "label": "stall_torque",
+            "value": "1.8 kg-cm"
+          },
+          {
+            "label": "stall_current",
+            "value": "Up to 360mA"
+          },
+          {
+            "label": "required_pulse",
+            "value": "3.3 ~ 5 Volt Peak to Peak Square Wave"
+          },
+          {
+            "label": "rotation_angle",
+            "value": "180 degrees (90 degrees in each direction)"
+          },
+          {
+            "label": "dimensions_lxwxh",
+            "value": "22.8mm x 12.2mm x 28.5mm"
+          },
+          {
+            "label": "operating_current",
+            "value": "100mA - 250mA"
+          },
+          {
+            "label": "operating_voltage",
+            "value": "4.8V - 6V DC"
+          },
+          {
+            "label": "working_frequency",
+            "value": "1520μs / 50hz"
+          },
+          {
+            "label": "operating_speed_6v",
+            "value": "0.13 Sec/60 Degrees"
+          },
+          {
+            "label": "operating_speed_4_8v",
+            "value": "0.15 Sec/60 Degrees"
+          }
+        ],
+        "examples": [
+          {
+            "url": "https://mschoeffler.com/2017/09/25/tutorial-how-to-control-a-servo-motor-sg90-with-the-arduino-uno/",
+            "title": "Tutorial: How to control a servo motor (SG90) with the Arduino Uno",
+            "description": "Demonstrates wiring and basic code for controlling an SG90 servo with an Arduino Uno using PWM signals."
+          },
+          {
+            "url": "https://lastminuteengineers.com/servo-motor-arduino-tutorial/",
+            "title": "How Servo Motor Works & Interface It With Arduino",
+            "description": "Provides an in-depth explanation of servo motor operation and a tutorial for interfacing the SG90 with Arduino."
+          },
+          {
+            "url": "https://arduinoexpert.com/blog/how-to-use-sg90-servo-motor-with-arduino/",
+            "title": "How to use Sg90 Servo Motor with Arduino",
+            "description": "Offers a complete tutorial with wiring diagrams, sample code, and beginner-friendly explanations for Arduino users."
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$7.98",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005007173214082.html?pdp_npi=6%40dis%21USD%212.28%212.24%21%21%2115.48%2115.20%21%402140d36117793270773366748e0de9%2112000039699110343%21affd%21%21%21%211%210%21",
+            "price": "$2.24",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "price": "$3.5",
+            "vendor": "Adafruit"
+          }
+        ],
+        "cadFileUrls": [
+          {
+            "url": "https://www.stlfinder.com/3dmodels/tower-pro-sg90/",
+            "label": "STEP file (SG90)"
+          }
+        ],
+        "alternatives": [
+          {
+            "name": "TowerPro MG90S",
+            "reason": "Metal geared version for higher durability and slightly better performance, often pin-compatible."
+          },
+          {
+            "name": "FS90 Micro Servo",
+            "reason": "A common alternative with similar size and functionality, though some variants may have a 120-degree operating angle."
+          }
+        ],
+        "datasheetUrl": "http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf",
+        "documentationUrls": [
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "title": "Product Page (Adafruit)"
+          },
+          {
+            "url": "https://manuals.plus/asin/B0BB6FNF97",
+            "title": "SG90 Micro Servo Motor User Manual"
+          },
+          {
+            "url": "https://stufin.in/V/documentation_main?documentation_id=2143",
+            "title": "SG90 Micro Servo Motor Documentation (Stufin)"
+          },
+          {
+            "url": "https://robocraze.com/blogs/post/all-about-servo-motor-sg90",
+            "title": "SG90 Servo Motor – Specs, Wiring and Projects (Robocraze)"
+          }
+        ]
+      },
+      "dimensions": "23x12x29mm",
+      "description": "Small and lightweight servo motor, commonly used for steering in small robots.",
+      "productName": "SG90 Micro Servo Motor",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "estimatedCost": 2.5,
+      "amazonUrl": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1"
+    },
+    {
+      "id": "fr_knee_servo",
+      "name": "Front-Right Knee Servo",
+      "pins": [
+        "PWM",
+        "VCC",
+        "GND"
+      ],
+      "type": "actuator",
+      "partId": "fa7c42c2-f7e1-4aac-8bc3-d33b66ad3ffc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=SG90+Micro+Servo+Motor&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://cdn-shop.adafruit.com/640x480/2941-00.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "VCC,GND,Signal"
+          },
+          {
+            "label": "weight",
+            "value": "9g"
+          },
+          {
+            "label": "gear_type",
+            "value": "Nylon gears"
+          },
+          {
+            "label": "idle_current",
+            "value": "~10mA"
+          },
+          {
+            "label": "stall_torque",
+            "value": "1.8 kg-cm"
+          },
+          {
+            "label": "stall_current",
+            "value": "Up to 360mA"
+          },
+          {
+            "label": "required_pulse",
+            "value": "3.3 ~ 5 Volt Peak to Peak Square Wave"
+          },
+          {
+            "label": "rotation_angle",
+            "value": "180 degrees (90 degrees in each direction)"
+          },
+          {
+            "label": "dimensions_lxwxh",
+            "value": "22.8mm x 12.2mm x 28.5mm"
+          },
+          {
+            "label": "operating_current",
+            "value": "100mA - 250mA"
+          },
+          {
+            "label": "operating_voltage",
+            "value": "4.8V - 6V DC"
+          },
+          {
+            "label": "working_frequency",
+            "value": "1520μs / 50hz"
+          },
+          {
+            "label": "operating_speed_6v",
+            "value": "0.13 Sec/60 Degrees"
+          },
+          {
+            "label": "operating_speed_4_8v",
+            "value": "0.15 Sec/60 Degrees"
+          }
+        ],
+        "examples": [
+          {
+            "url": "https://mschoeffler.com/2017/09/25/tutorial-how-to-control-a-servo-motor-sg90-with-the-arduino-uno/",
+            "title": "Tutorial: How to control a servo motor (SG90) with the Arduino Uno",
+            "description": "Demonstrates wiring and basic code for controlling an SG90 servo with an Arduino Uno using PWM signals."
+          },
+          {
+            "url": "https://lastminuteengineers.com/servo-motor-arduino-tutorial/",
+            "title": "How Servo Motor Works & Interface It With Arduino",
+            "description": "Provides an in-depth explanation of servo motor operation and a tutorial for interfacing the SG90 with Arduino."
+          },
+          {
+            "url": "https://arduinoexpert.com/blog/how-to-use-sg90-servo-motor-with-arduino/",
+            "title": "How to use Sg90 Servo Motor with Arduino",
+            "description": "Offers a complete tutorial with wiring diagrams, sample code, and beginner-friendly explanations for Arduino users."
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$7.98",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005007173214082.html?pdp_npi=6%40dis%21USD%212.28%212.24%21%21%2115.48%2115.20%21%402140d36117793270773366748e0de9%2112000039699110343%21affd%21%21%21%211%210%21",
+            "price": "$2.24",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "price": "$3.5",
+            "vendor": "Adafruit"
+          }
+        ],
+        "cadFileUrls": [
+          {
+            "url": "https://www.stlfinder.com/3dmodels/tower-pro-sg90/",
+            "label": "STEP file (SG90)"
+          }
+        ],
+        "alternatives": [
+          {
+            "name": "TowerPro MG90S",
+            "reason": "Metal geared version for higher durability and slightly better performance, often pin-compatible."
+          },
+          {
+            "name": "FS90 Micro Servo",
+            "reason": "A common alternative with similar size and functionality, though some variants may have a 120-degree operating angle."
+          }
+        ],
+        "datasheetUrl": "http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf",
+        "documentationUrls": [
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "title": "Product Page (Adafruit)"
+          },
+          {
+            "url": "https://manuals.plus/asin/B0BB6FNF97",
+            "title": "SG90 Micro Servo Motor User Manual"
+          },
+          {
+            "url": "https://stufin.in/V/documentation_main?documentation_id=2143",
+            "title": "SG90 Micro Servo Motor Documentation (Stufin)"
+          },
+          {
+            "url": "https://robocraze.com/blogs/post/all-about-servo-motor-sg90",
+            "title": "SG90 Servo Motor – Specs, Wiring and Projects (Robocraze)"
+          }
+        ]
+      },
+      "dimensions": "23x12x29mm",
+      "description": "Small and lightweight servo motor, commonly used for steering in small robots.",
+      "productName": "SG90 Micro Servo Motor",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "estimatedCost": 2.5,
+      "amazonUrl": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1"
+    },
+    {
+      "id": "bl_hip_servo",
+      "name": "Back-Left Hip Servo",
+      "pins": [
+        "PWM",
+        "VCC",
+        "GND"
+      ],
+      "type": "actuator",
+      "partId": "fa7c42c2-f7e1-4aac-8bc3-d33b66ad3ffc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=SG90+Micro+Servo+Motor&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://cdn-shop.adafruit.com/640x480/2941-00.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "VCC,GND,Signal"
+          },
+          {
+            "label": "weight",
+            "value": "9g"
+          },
+          {
+            "label": "gear_type",
+            "value": "Nylon gears"
+          },
+          {
+            "label": "idle_current",
+            "value": "~10mA"
+          },
+          {
+            "label": "stall_torque",
+            "value": "1.8 kg-cm"
+          },
+          {
+            "label": "stall_current",
+            "value": "Up to 360mA"
+          },
+          {
+            "label": "required_pulse",
+            "value": "3.3 ~ 5 Volt Peak to Peak Square Wave"
+          },
+          {
+            "label": "rotation_angle",
+            "value": "180 degrees (90 degrees in each direction)"
+          },
+          {
+            "label": "dimensions_lxwxh",
+            "value": "22.8mm x 12.2mm x 28.5mm"
+          },
+          {
+            "label": "operating_current",
+            "value": "100mA - 250mA"
+          },
+          {
+            "label": "operating_voltage",
+            "value": "4.8V - 6V DC"
+          },
+          {
+            "label": "working_frequency",
+            "value": "1520μs / 50hz"
+          },
+          {
+            "label": "operating_speed_6v",
+            "value": "0.13 Sec/60 Degrees"
+          },
+          {
+            "label": "operating_speed_4_8v",
+            "value": "0.15 Sec/60 Degrees"
+          }
+        ],
+        "examples": [
+          {
+            "url": "https://mschoeffler.com/2017/09/25/tutorial-how-to-control-a-servo-motor-sg90-with-the-arduino-uno/",
+            "title": "Tutorial: How to control a servo motor (SG90) with the Arduino Uno",
+            "description": "Demonstrates wiring and basic code for controlling an SG90 servo with an Arduino Uno using PWM signals."
+          },
+          {
+            "url": "https://lastminuteengineers.com/servo-motor-arduino-tutorial/",
+            "title": "How Servo Motor Works & Interface It With Arduino",
+            "description": "Provides an in-depth explanation of servo motor operation and a tutorial for interfacing the SG90 with Arduino."
+          },
+          {
+            "url": "https://arduinoexpert.com/blog/how-to-use-sg90-servo-motor-with-arduino/",
+            "title": "How to use Sg90 Servo Motor with Arduino",
+            "description": "Offers a complete tutorial with wiring diagrams, sample code, and beginner-friendly explanations for Arduino users."
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$7.98",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005007173214082.html?pdp_npi=6%40dis%21USD%212.28%212.24%21%21%2115.48%2115.20%21%402140d36117793270773366748e0de9%2112000039699110343%21affd%21%21%21%211%210%21",
+            "price": "$2.24",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "price": "$3.5",
+            "vendor": "Adafruit"
+          }
+        ],
+        "cadFileUrls": [
+          {
+            "url": "https://www.stlfinder.com/3dmodels/tower-pro-sg90/",
+            "label": "STEP file (SG90)"
+          }
+        ],
+        "alternatives": [
+          {
+            "name": "TowerPro MG90S",
+            "reason": "Metal geared version for higher durability and slightly better performance, often pin-compatible."
+          },
+          {
+            "name": "FS90 Micro Servo",
+            "reason": "A common alternative with similar size and functionality, though some variants may have a 120-degree operating angle."
+          }
+        ],
+        "datasheetUrl": "http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf",
+        "documentationUrls": [
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "title": "Product Page (Adafruit)"
+          },
+          {
+            "url": "https://manuals.plus/asin/B0BB6FNF97",
+            "title": "SG90 Micro Servo Motor User Manual"
+          },
+          {
+            "url": "https://stufin.in/V/documentation_main?documentation_id=2143",
+            "title": "SG90 Micro Servo Motor Documentation (Stufin)"
+          },
+          {
+            "url": "https://robocraze.com/blogs/post/all-about-servo-motor-sg90",
+            "title": "SG90 Servo Motor – Specs, Wiring and Projects (Robocraze)"
+          }
+        ]
+      },
+      "dimensions": "23x12x29mm",
+      "description": "Small and lightweight servo motor, commonly used for steering in small robots.",
+      "productName": "SG90 Micro Servo Motor",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "estimatedCost": 2.5,
+      "amazonUrl": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1"
+    },
+    {
+      "id": "bl_knee_servo",
+      "name": "Back-Left Knee Servo",
+      "pins": [
+        "PWM",
+        "VCC",
+        "GND"
+      ],
+      "type": "actuator",
+      "partId": "fa7c42c2-f7e1-4aac-8bc3-d33b66ad3ffc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=SG90+Micro+Servo+Motor&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://cdn-shop.adafruit.com/640x480/2941-00.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "VCC,GND,Signal"
+          },
+          {
+            "label": "weight",
+            "value": "9g"
+          },
+          {
+            "label": "gear_type",
+            "value": "Nylon gears"
+          },
+          {
+            "label": "idle_current",
+            "value": "~10mA"
+          },
+          {
+            "label": "stall_torque",
+            "value": "1.8 kg-cm"
+          },
+          {
+            "label": "stall_current",
+            "value": "Up to 360mA"
+          },
+          {
+            "label": "required_pulse",
+            "value": "3.3 ~ 5 Volt Peak to Peak Square Wave"
+          },
+          {
+            "label": "rotation_angle",
+            "value": "180 degrees (90 degrees in each direction)"
+          },
+          {
+            "label": "dimensions_lxwxh",
+            "value": "22.8mm x 12.2mm x 28.5mm"
+          },
+          {
+            "label": "operating_current",
+            "value": "100mA - 250mA"
+          },
+          {
+            "label": "operating_voltage",
+            "value": "4.8V - 6V DC"
+          },
+          {
+            "label": "working_frequency",
+            "value": "1520μs / 50hz"
+          },
+          {
+            "label": "operating_speed_6v",
+            "value": "0.13 Sec/60 Degrees"
+          },
+          {
+            "label": "operating_speed_4_8v",
+            "value": "0.15 Sec/60 Degrees"
+          }
+        ],
+        "examples": [
+          {
+            "url": "https://mschoeffler.com/2017/09/25/tutorial-how-to-control-a-servo-motor-sg90-with-the-arduino-uno/",
+            "title": "Tutorial: How to control a servo motor (SG90) with the Arduino Uno",
+            "description": "Demonstrates wiring and basic code for controlling an SG90 servo with an Arduino Uno using PWM signals."
+          },
+          {
+            "url": "https://lastminuteengineers.com/servo-motor-arduino-tutorial/",
+            "title": "How Servo Motor Works & Interface It With Arduino",
+            "description": "Provides an in-depth explanation of servo motor operation and a tutorial for interfacing the SG90 with Arduino."
+          },
+          {
+            "url": "https://arduinoexpert.com/blog/how-to-use-sg90-servo-motor-with-arduino/",
+            "title": "How to use Sg90 Servo Motor with Arduino",
+            "description": "Offers a complete tutorial with wiring diagrams, sample code, and beginner-friendly explanations for Arduino users."
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$7.98",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005007173214082.html?pdp_npi=6%40dis%21USD%212.28%212.24%21%21%2115.48%2115.20%21%402140d36117793270773366748e0de9%2112000039699110343%21affd%21%21%21%211%210%21",
+            "price": "$2.24",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "price": "$3.5",
+            "vendor": "Adafruit"
+          }
+        ],
+        "cadFileUrls": [
+          {
+            "url": "https://www.stlfinder.com/3dmodels/tower-pro-sg90/",
+            "label": "STEP file (SG90)"
+          }
+        ],
+        "alternatives": [
+          {
+            "name": "TowerPro MG90S",
+            "reason": "Metal geared version for higher durability and slightly better performance, often pin-compatible."
+          },
+          {
+            "name": "FS90 Micro Servo",
+            "reason": "A common alternative with similar size and functionality, though some variants may have a 120-degree operating angle."
+          }
+        ],
+        "datasheetUrl": "http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf",
+        "documentationUrls": [
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "title": "Product Page (Adafruit)"
+          },
+          {
+            "url": "https://manuals.plus/asin/B0BB6FNF97",
+            "title": "SG90 Micro Servo Motor User Manual"
+          },
+          {
+            "url": "https://stufin.in/V/documentation_main?documentation_id=2143",
+            "title": "SG90 Micro Servo Motor Documentation (Stufin)"
+          },
+          {
+            "url": "https://robocraze.com/blogs/post/all-about-servo-motor-sg90",
+            "title": "SG90 Servo Motor – Specs, Wiring and Projects (Robocraze)"
+          }
+        ]
+      },
+      "dimensions": "23x12x29mm",
+      "description": "Small and lightweight servo motor, commonly used for steering in small robots.",
+      "productName": "SG90 Micro Servo Motor",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "estimatedCost": 2.5,
+      "amazonUrl": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1"
+    },
+    {
+      "id": "br_hip_servo",
+      "name": "Back-Right Hip Servo",
+      "pins": [
+        "PWM",
+        "VCC",
+        "GND"
+      ],
+      "type": "actuator",
+      "partId": "fa7c42c2-f7e1-4aac-8bc3-d33b66ad3ffc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=SG90+Micro+Servo+Motor&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://cdn-shop.adafruit.com/640x480/2941-00.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "VCC,GND,Signal"
+          },
+          {
+            "label": "weight",
+            "value": "9g"
+          },
+          {
+            "label": "gear_type",
+            "value": "Nylon gears"
+          },
+          {
+            "label": "idle_current",
+            "value": "~10mA"
+          },
+          {
+            "label": "stall_torque",
+            "value": "1.8 kg-cm"
+          },
+          {
+            "label": "stall_current",
+            "value": "Up to 360mA"
+          },
+          {
+            "label": "required_pulse",
+            "value": "3.3 ~ 5 Volt Peak to Peak Square Wave"
+          },
+          {
+            "label": "rotation_angle",
+            "value": "180 degrees (90 degrees in each direction)"
+          },
+          {
+            "label": "dimensions_lxwxh",
+            "value": "22.8mm x 12.2mm x 28.5mm"
+          },
+          {
+            "label": "operating_current",
+            "value": "100mA - 250mA"
+          },
+          {
+            "label": "operating_voltage",
+            "value": "4.8V - 6V DC"
+          },
+          {
+            "label": "working_frequency",
+            "value": "1520μs / 50hz"
+          },
+          {
+            "label": "operating_speed_6v",
+            "value": "0.13 Sec/60 Degrees"
+          },
+          {
+            "label": "operating_speed_4_8v",
+            "value": "0.15 Sec/60 Degrees"
+          }
+        ],
+        "examples": [
+          {
+            "url": "https://mschoeffler.com/2017/09/25/tutorial-how-to-control-a-servo-motor-sg90-with-the-arduino-uno/",
+            "title": "Tutorial: How to control a servo motor (SG90) with the Arduino Uno",
+            "description": "Demonstrates wiring and basic code for controlling an SG90 servo with an Arduino Uno using PWM signals."
+          },
+          {
+            "url": "https://lastminuteengineers.com/servo-motor-arduino-tutorial/",
+            "title": "How Servo Motor Works & Interface It With Arduino",
+            "description": "Provides an in-depth explanation of servo motor operation and a tutorial for interfacing the SG90 with Arduino."
+          },
+          {
+            "url": "https://arduinoexpert.com/blog/how-to-use-sg90-servo-motor-with-arduino/",
+            "title": "How to use Sg90 Servo Motor with Arduino",
+            "description": "Offers a complete tutorial with wiring diagrams, sample code, and beginner-friendly explanations for Arduino users."
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$7.98",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005007173214082.html?pdp_npi=6%40dis%21USD%212.28%212.24%21%21%2115.48%2115.20%21%402140d36117793270773366748e0de9%2112000039699110343%21affd%21%21%21%211%210%21",
+            "price": "$2.24",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "price": "$3.5",
+            "vendor": "Adafruit"
+          }
+        ],
+        "cadFileUrls": [
+          {
+            "url": "https://www.stlfinder.com/3dmodels/tower-pro-sg90/",
+            "label": "STEP file (SG90)"
+          }
+        ],
+        "alternatives": [
+          {
+            "name": "TowerPro MG90S",
+            "reason": "Metal geared version for higher durability and slightly better performance, often pin-compatible."
+          },
+          {
+            "name": "FS90 Micro Servo",
+            "reason": "A common alternative with similar size and functionality, though some variants may have a 120-degree operating angle."
+          }
+        ],
+        "datasheetUrl": "http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf",
+        "documentationUrls": [
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "title": "Product Page (Adafruit)"
+          },
+          {
+            "url": "https://manuals.plus/asin/B0BB6FNF97",
+            "title": "SG90 Micro Servo Motor User Manual"
+          },
+          {
+            "url": "https://stufin.in/V/documentation_main?documentation_id=2143",
+            "title": "SG90 Micro Servo Motor Documentation (Stufin)"
+          },
+          {
+            "url": "https://robocraze.com/blogs/post/all-about-servo-motor-sg90",
+            "title": "SG90 Servo Motor – Specs, Wiring and Projects (Robocraze)"
+          }
+        ]
+      },
+      "dimensions": "23x12x29mm",
+      "description": "Small and lightweight servo motor, commonly used for steering in small robots.",
+      "productName": "SG90 Micro Servo Motor",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "estimatedCost": 2.5,
+      "amazonUrl": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1"
+    },
+    {
+      "id": "br_knee_servo",
+      "name": "Back-Right Knee Servo",
+      "pins": [
+        "PWM",
+        "VCC",
+        "GND"
+      ],
+      "type": "actuator",
+      "partId": "fa7c42c2-f7e1-4aac-8bc3-d33b66ad3ffc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=SG90+Micro+Servo+Motor&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://cdn-shop.adafruit.com/640x480/2941-00.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "VCC,GND,Signal"
+          },
+          {
+            "label": "weight",
+            "value": "9g"
+          },
+          {
+            "label": "gear_type",
+            "value": "Nylon gears"
+          },
+          {
+            "label": "idle_current",
+            "value": "~10mA"
+          },
+          {
+            "label": "stall_torque",
+            "value": "1.8 kg-cm"
+          },
+          {
+            "label": "stall_current",
+            "value": "Up to 360mA"
+          },
+          {
+            "label": "required_pulse",
+            "value": "3.3 ~ 5 Volt Peak to Peak Square Wave"
+          },
+          {
+            "label": "rotation_angle",
+            "value": "180 degrees (90 degrees in each direction)"
+          },
+          {
+            "label": "dimensions_lxwxh",
+            "value": "22.8mm x 12.2mm x 28.5mm"
+          },
+          {
+            "label": "operating_current",
+            "value": "100mA - 250mA"
+          },
+          {
+            "label": "operating_voltage",
+            "value": "4.8V - 6V DC"
+          },
+          {
+            "label": "working_frequency",
+            "value": "1520μs / 50hz"
+          },
+          {
+            "label": "operating_speed_6v",
+            "value": "0.13 Sec/60 Degrees"
+          },
+          {
+            "label": "operating_speed_4_8v",
+            "value": "0.15 Sec/60 Degrees"
+          }
+        ],
+        "examples": [
+          {
+            "url": "https://mschoeffler.com/2017/09/25/tutorial-how-to-control-a-servo-motor-sg90-with-the-arduino-uno/",
+            "title": "Tutorial: How to control a servo motor (SG90) with the Arduino Uno",
+            "description": "Demonstrates wiring and basic code for controlling an SG90 servo with an Arduino Uno using PWM signals."
+          },
+          {
+            "url": "https://lastminuteengineers.com/servo-motor-arduino-tutorial/",
+            "title": "How Servo Motor Works & Interface It With Arduino",
+            "description": "Provides an in-depth explanation of servo motor operation and a tutorial for interfacing the SG90 with Arduino."
+          },
+          {
+            "url": "https://arduinoexpert.com/blog/how-to-use-sg90-servo-motor-with-arduino/",
+            "title": "How to use Sg90 Servo Motor with Arduino",
+            "description": "Offers a complete tutorial with wiring diagrams, sample code, and beginner-friendly explanations for Arduino users."
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$7.98",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005007173214082.html?pdp_npi=6%40dis%21USD%212.28%212.24%21%21%2115.48%2115.20%21%402140d36117793270773366748e0de9%2112000039699110343%21affd%21%21%21%211%210%21",
+            "price": "$2.24",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "price": "$3.5",
+            "vendor": "Adafruit"
+          }
+        ],
+        "cadFileUrls": [
+          {
+            "url": "https://www.stlfinder.com/3dmodels/tower-pro-sg90/",
+            "label": "STEP file (SG90)"
+          }
+        ],
+        "alternatives": [
+          {
+            "name": "TowerPro MG90S",
+            "reason": "Metal geared version for higher durability and slightly better performance, often pin-compatible."
+          },
+          {
+            "name": "FS90 Micro Servo",
+            "reason": "A common alternative with similar size and functionality, though some variants may have a 120-degree operating angle."
+          }
+        ],
+        "datasheetUrl": "http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf",
+        "documentationUrls": [
+          {
+            "url": "https://www.adafruit.com/product/2941",
+            "title": "Product Page (Adafruit)"
+          },
+          {
+            "url": "https://manuals.plus/asin/B0BB6FNF97",
+            "title": "SG90 Micro Servo Motor User Manual"
+          },
+          {
+            "url": "https://stufin.in/V/documentation_main?documentation_id=2143",
+            "title": "SG90 Micro Servo Motor Documentation (Stufin)"
+          },
+          {
+            "url": "https://robocraze.com/blogs/post/all-about-servo-motor-sg90",
+            "title": "SG90 Servo Motor – Specs, Wiring and Projects (Robocraze)"
+          }
+        ]
+      },
+      "dimensions": "23x12x29mm",
+      "description": "Small and lightweight servo motor, commonly used for steering in small robots.",
+      "productName": "SG90 Micro Servo Motor",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw8lzcOrtLTvgqNE4A9PsQ5QJFVl6NB9iN4vYpDTxpNG2t32KXiyf3qgDEKKn0sisxUAZFO4HZUzwxhCMYJOIZmvTeXninPibZKyUqwCZLOxVfi2DYYXvws7lHXmNp5BNm2wfE3YzYnKJINvrrfbjDaxoYJ65CVuA8TINbg8824ohuPIVRyJy43YArl3t0neu9DjMiqI5ospebfvjUd8goIdfCq0E5fOtowaPLXnT5QDc5CbURTmiBm8FLVeWG90QtQkzKuZ2inZHxEZSEfsK1y8C4v75FQDTuxdcbOz1EGGAt98srhGZfydgo62sjYDNrlB09MU1rlCjLJiAIxOG8MNgRPIYwyS5PwvgHxAJYESzrjOIT1tdUC53torf147TPQTQgLTQyxq1zJBHKVay5xv8fBnGFfaotvcXjqBbkexeFmoRlI3Ya0Fd2DBHnECFqZYL4yMZFiXGKgtimi5UHZaR8Z96Xu76TH02IBcIFfoqNhbK3Ve8oQhhtG6CXKF6nznhfWU5D5LTARO8HTugmYNzKiWQMQw8evzbvJJYzGAzuT3elaxDg2kODRGQiIEFGiXyg9BkeMDnpg3cQTsVmNpOiH5I0017BJJUWGh5XNsTd1uppXoliOF0aOWq4MqilukoX7ovUo1w1UwtMLlKZS3",
+      "estimatedCost": 2.5,
+      "amazonUrl": "https://www.amazon.com/dp/B07MLR1498?tag=blueprintam-20&linkCode=osi&th=1&psc=1"
+    },
+    {
+      "id": "ultrasonic_front",
+      "name": "Front Obstacle Sensor",
+      "pins": [
+        "VCC",
+        "GND",
+        "Trig",
+        "Echo"
+      ],
+      "type": "sensor",
+      "partId": "5720ae52-aafd-472f-8a20-fcf8eaf6db3a",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=HC-SR04+Ultrasonic+Sensor&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/51URQD0XzuL._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "VCC,GND,Trig,Echo"
+          },
+          {
+            "label": "Contents",
+            "value": "Board(s)"
+          },
+          {
+            "label": "Sensor Type",
+            "value": "Ultrasonic"
+          },
+          {
+            "label": "Sensing Range",
+            "value": "2cm ~ 400cm"
+          },
+          {
+            "label": "Voltage - Supply",
+            "value": "5V"
+          },
+          {
+            "label": "Utilized IC / Part",
+            "value": "HC-SR04"
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.adafruit.com/product/4007",
+            "price": "$3.95",
+            "vendor": "Adafruit"
+          },
+          {
+            "url": "https://www.digikey.com/en/products/detail/soldered-electronics/333001/21293659",
+            "price": "$9.08",
+            "vendor": "DigiKey"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0B1MJJLJP?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$6.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005007170009596.html?pdp_npi=6%40dis%21USD%216.48%213.05%21%21%2143.92%2120.64%21%402151fd2c17793297358373334e1032%2112000039686348564%21affd%21%21%21%211%210%21",
+            "price": "$3.05",
+            "vendor": "AliExpress"
+          }
+        ],
+        "datasheetUrl": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5858/333001%20Ultrasonic%20sensor%20with%20easyC%20datasheet.pdf"
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0B1MJJLJP?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "45x20x15mm",
+      "description": "ULTRASONIC HC-SR04 SENSOR EASYC",
+      "productName": "HC-SR04 Ultrasonic Sensor",
+      "purchaseUrl": "https://www.adafruit.com/product/4007",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxhFmZrr0JgHYcwcufIA1DDZQuBnLnV7ZqBLlazNTbnN4mQzacCimG01nJ4xGjcEndA473hcYGKINVppzr3Xgw8AwVc3PQzF3MvNkreKkq849ZOISOrqq1qHQ2amcPtjEMpxBil076D8n5xwehzzQqDpuiMtp8xwn5ODvbK2cWyFhwxx289NVy2vEozXJyECSMRJm2M4chgRMS29CPrefQdEefr09rmXnZ2M3vGMcAv0sle9OzTPUOCFt2xG07GHCmugFhnbT9U29j1CVaHxb3m3u5B46S0KpFfZDFT8HtqwcKqiANRYWEQUq1VGXLnjgHUBG4tgG0eY9o4jMZIlGBeI5whyoEMHjNXWVrgwaUKjKcR5hOOslO5bNBWit4lcTJl4GlZx3NG8eXhD5alxBNR2mXah25Fikf8RgVrmXsTT7p0Xfl9gymBVBP0D3GP9qUvSqttO6JpiIzdUFvpGpTqj21ZY1aLivMnutvMkBeOLwDZqgWFVRovvpoaYC4B9U6gfRbsJhJi8iONymYIth0a0fcIZRewxmJynmsa6Yjv4ZnfjZjH6yh9UxmRFq2oD1h4IzAzzqRhXzm9MPD8QCyJt36RzZag04Cbg2DO3rEPYdrdRCsn2SzytDRDSDFtnT7YEWo7J1tnudqTx0zwv5Emk3",
+      "estimatedCost": 2
+    },
+    {
+      "id": "water_level_sensor",
+      "name": "Water Level Sensor",
+      "pins": [
+        "VCC",
+        "GND",
+        "OUT"
+      ],
+      "type": "sensor",
+      "partId": "0b10fe5e-0d53-437c-bf9c-f3f6c0e724b9",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Capacitive+Water+Level+Sensor&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://ae-pic-a1.aliexpress-media.com/kf/S6fb594f695784ac88e2c0dd2c0dcd4f9k.jpg",
+      "quantity": 1,
+      "research": {
+        "sourcing": [
+          {
+            "url": "https://www.aliexpress.com/item/1005005730447592.html?pdp_npi=6%40dis%21USD%215.94%215.94%21%21%215.94%215.94%21%402140d36217799501573764834e127d%2112000034144211459%21affd%21%21%21%211%210%21",
+            "price": "$5.94",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0FL22MJKX?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$19.99",
+            "vendor": "Amazon"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0FL22MJKX?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "65x20x5mm",
+      "description": "Non-contact sensor to monitor the fresh water tank level.",
+      "productName": "Capacitive Water Level Sensor",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRKcs1QiOOpcPu7KUOXI9hOBwkz96ogMMNzY2U702ywsFsunT1EIy8h73LEpWxOaxZj5TFVnSFCWQ46JGpmsBJxwGgILPMnVysqLOWUEJP2VNOmOj8WQ9HowuyZH2CQ1Q9E0jvZMGHQq6ZX7pElHCFW9RArb9b5gNJnxlOfUlfDc4LKIPfvRyEUGt7HP4erzgIZN1JJHb0FpjPBaaSdPdwJwB7RixkRpGlUx3WxYElZkV23jxOuq6XApiVG0gYaWg7Mt5LIA9EYfDWiKqGNTIj2kBE0LOTEqgY04dTrKeiGYxlIwWFY8lp2Y6xuZ1E9ASAcwD9eQq6dnUN4UO4Nnnsr4aen7XnpB9zYSjZGjyVzloTs4P1DhabqOoSJqk3zxdVl0PcKCGS2Sd7HXP1FiLWt40iQbZcwrHlJIQomGiCL8MjpPx4vdoYnhUL9z0i8560XsugXWaZp9eXZztzDLcv4nqPaNllC8wT5E3nLHcoNVzXbJhhN3o6CLx2ysDMrNlMxxrFBAZf4kWDcFjcFgjT90o0KVtV8HwpsM9A7UPskqYxDDK3izEMzjAR3WrncEqNadvJbot29fR8PsrM3EhK0ckj8DuQPTO7K1wb6v07AREcdck355ZwJp78HnmcdOITVkYtdCPQy4bARkIALFUWYL",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRKcs1QiOOpcPu7KUOXI9hOBwkz96ogMMNzY2U702ywsFsunT1EIy8h73LEpWxOaxZj5TFVnSFCWQ46JGpmsBJxwGgILPMnVysqLOWUEJP2VNOmOj8WQ9HowuyZH2CQ1Q9E0jvZMGHQq6ZX7pElHCFW9RArb9b5gNJnxlOfUlfDc4LKIPfvRyEUGt7HP4erzgIZN1JJHb0FpjPBaaSdPdwJwB7RixkRpGlUx3WxYElZkV23jxOuq6XApiVG0gYaWg7Mt5LIA9EYfDWiKqGNTIj2kBE0LOTEqgY04dTrKeiGYxlIwWFY8lp2Y6xuZ1E9ASAcwD9eQq6dnUN4UO4Nnnsr4aen7XnpB9zYSjZGjyVzloTs4P1DhabqOoSJqk3zxdVl0PcKCGS2Sd7HXP1FiLWt40iQbZcwrHlJIQomGiCL8MjpPx4vdoYnhUL9z0i8560XsugXWaZp9eXZztzDLcv4nqPaNllC8wT5E3nLHcoNVzXbJhhN3o6CLx2ysDMrNlMxxrFBAZf4kWDcFjcFgjT90o0KVtV8HwpsM9A7UPskqYxDDK3izEMzjAR3WrncEqNadvJbot29fR8PsrM3EhK0ckj8DuQPTO7K1wb6v07AREcdck355ZwJp78HnmcdOITVkYtdCPQy4bARkIALFUWYL",
+      "estimatedCost": 3
+    },
+    {
+      "id": "rtc_module",
+      "name": "Real-Time Clock Module",
+      "pins": [
+        "VCC",
+        "GND",
+        "SDA",
+        "SCL",
+        "SQW"
+      ],
+      "type": "module",
+      "partId": "1bffc468-6b25-49f8-a0f1-fc4eb868e0ee",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=DS3231+RTC+Module&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/51kiMUf74mL._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "VCC,GND,SDA,SCL"
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B09LLMYBM1?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$7.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005007143542894.html?pdp_npi=6%40dis%21USD%211.21%211.21%21%21%218.17%218.17%21%40212a7b8d17793418464108826e1100%2112000039565150925%21affd%21%21%21%211%210%21",
+            "price": "$1.21",
+            "vendor": "AliExpress"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B09LLMYBM1?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "38x22x14mm",
+      "description": "Battery-backed module for accurate timekeeping.",
+      "productName": "DS3231 RTC Module",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxR7bbYkHy5s2DPhmTd7xTMIVs5wPagGf5rxPdn5PA0U3dSS4QT3q25HlhgXy7XDk0kvJKkAiGehsKBuu2UJY71pYqQ0PR3OtnPJlX7CcdUgNtZjtXAaYyLqUMxwl1Oz6gn88ZBR8XL8x4NXqJZFfvWTMvKiOhAvjWBKO01npijnfukbF8GeOG78KxyXAHY5gEcbrjDahxRNFwVzTYOQCDwyCOweKrsanUoWqRbFyVxGX8KxKLikMvu4R5xEeC5O2XjqsHoiJ5v5R7J2jGI8KN4ULBR3yDlRyF7hDcfQFah6yQlaJbXgXwg4Ytg2XzP8lC87IZA4edWa7bdHlkUgkHhvyzH6xN7dHImcZgJMx712bWbTxiZUt7xU8Je9P7YmK7Xvy380lZY7SATEqR7aGiGkwDnDgoF0Mn6pCXOiNpb0Sy0Pa3OXDaxW3c2K4oZnCjBwWxb93LSp42MpLk2t2jXZ77W12hgzvpUjMYDT7882BruNfILnaGk1aJGEXEGkTcALxvF5W4tZBahtkidsomCMNwOKN8sMWEx8sTLCr43MMph4OCdkAvqpXkHc5rLXPAUXMAMhtHHBYPYyVyNRylTZF9bJKSyKgXF063rCsQaGeL03vCQNetUeJAgJVVoyYfXCsEEN0cgVTXjvnaN2TFloX",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxR7bbYkHy5s2DPhmTd7xTMIVs5wPagGf5rxPdn5PA0U3dSS4QT3q25HlhgXy7XDk0kvJKkAiGehsKBuu2UJY71pYqQ0PR3OtnPJlX7CcdUgNtZjtXAaYyLqUMxwl1Oz6gn88ZBR8XL8x4NXqJZFfvWTMvKiOhAvjWBKO01npijnfukbF8GeOG78KxyXAHY5gEcbrjDahxRNFwVzTYOQCDwyCOweKrsanUoWqRbFyVxGX8KxKLikMvu4R5xEeC5O2XjqsHoiJ5v5R7J2jGI8KN4ULBR3yDlRyF7hDcfQFah6yQlaJbXgXwg4Ytg2XzP8lC87IZA4edWa7bdHlkUgkHhvyzH6xN7dHImcZgJMx712bWbTxiZUt7xU8Je9P7YmK7Xvy380lZY7SATEqR7aGiGkwDnDgoF0Mn6pCXOiNpb0Sy0Pa3OXDaxW3c2K4oZnCjBwWxb93LSp42MpLk2t2jXZ77W12hgzvpUjMYDT7882BruNfILnaGk1aJGEXEGkTcALxvF5W4tZBahtkidsomCMNwOKN8sMWEx8sTLCr43MMph4OCdkAvqpXkHc5rLXPAUXMAMhtHHBYPYyVyNRylTZF9bJKSyKgXF063rCsQaGeL03vCQNetUeJAgJVVoyYfXCsEEN0cgVTXjvnaN2TFloX",
+      "estimatedCost": 4
+    },
+    {
+      "id": "lipo_battery",
+      "name": "LiPo Battery",
+      "pins": [
+        "POS",
+        "NEG"
+      ],
+      "type": "power",
+      "partId": "32f552de-e694-4bdb-98cc-2df4977957bc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=3.7V+1000mAh+LiPo+Battery&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/41Hnyxf+DgL._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "+,-"
+          },
+          {
+            "label": "energy",
+            "value": "3.7Wh (typical)"
+          },
+          {
+            "label": "capacity",
+            "value": "1000mAh"
+          },
+          {
+            "label": "chemistry",
+            "value": "Lithium Polymer (LiPo)"
+          },
+          {
+            "label": "cycle_life",
+            "value": "500-1000 cycles"
+          },
+          {
+            "label": "nominal_voltage",
+            "value": "3.7V"
+          },
+          {
+            "label": "common_connectors",
+            "value": "JST-PH (2-pin, 2mm spacing), PH1.25, PH2.0, PH2.54"
+          },
+          {
+            "label": "fully_charged_voltage",
+            "value": "4.2V"
+          },
+          {
+            "label": "typical_dimensions_lxwxh",
+            "value": "Varies by model; common sizes include 50mm x 34mm x 5mm (e.g., 503450), 48mm x 30mm x 6mm (e.g., 603048)"
+          },
+          {
+            "label": "minimum_discharge_voltage",
+            "value": "3.0V"
+          },
+          {
+            "label": "certifications_manufacturer_dependent",
+            "value": "CB, IEC62133, CE, UL1642, UN38.3"
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/3-7v-1000mah-lipo-battery/s?k=3.7v+1000mah+lipo+battery",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/w/wholesale-3.7v-1000mah-lipo-battery.html",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.alibaba.com/showroom/3.7v-1000mah-lipo-battery.html",
+            "vendor": "Alibaba"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B0F18N48MY?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$8.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005010159751817.html?pdp_npi=6%40dis%21USD%217.35%213.68%21%21%2149.80%2124.90%21%402140da8b17793270773377191e0e65%2112000051359142328%21affd%21%21%21%211%210%21",
+            "price": "$3.68",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.digikey.com/en/products/result?keywords=3.7V%201000mAh%20LiPo%20Battery",
+            "vendor": "DigiKey"
+          },
+          {
+            "url": "https://www.mouser.com/c/power/batteries/battery-packs/?battery+chemistry=Lithium+Ion+Polymer+(LiPo)&output+voltage=3.7+V&rechargeable/non-rechargeable=Rechargeable",
+            "vendor": "Mouser"
+          },
+          {
+            "url": "https://www.adafruit.com/category/574",
+            "vendor": "Adafruit"
+          },
+          {
+            "url": "https://www.sparkfun.com/products/retired/339",
+            "vendor": "SparkFun"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B0F18N48MY?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "50x34x5mm",
+      "description": "Rechargeable Lithium Polymer battery, 3.7V nominal voltage.",
+      "productName": "3.7V 1000mAh LiPo Battery",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxR5DvVv1UbFJXBwZAgO98s8YEnTJAgiICBjOBstQ3MtBXXOvoSaPu94TGVEMOu1RUuLKmlkv7gfQIYFbjyp7e7UztATTWeBjwvG8etwATk6jmnWVnWEu6C9I6KHJjFZvfnf47uMkCRo5qFUJoYdMVmywlp4mndae0seMMZ4xBce6bjMvd2LjTrCjiNyE9SYlLO71FhlQTUjFnmlmcKuxTlfyqdA22NP6mAHVECmJIalynn5pihJomMlWfdCpXHQOEL2MGVfD82bEia3JFv9Ohx8EXJD9hGWMsRaxMkSlQKN4F579Idkv9L5W9x4lnacl380hbTMo89ANBLGlG75kmFVsDUIj0AoC3xV3ouJmb1URomSuKHke1Yd5eXVxpDGkKEDV9Do5E5AgGYckFrnuay7SEqT15UyshzM0DD38F7cH7tgkfyMx9TlF5tw1Om2Hjy9fIRS4atHBlZsUXNM80hzmvy0JFg9cSqsT4E7fpRaXvMzmzfovwZjjmrlXFYYFZAnDIZKMrYRh9JSx1fsY94g9KDeY5kXNRLYWUe5C9QPh3qCEGK6GDj9NEIjvrQ9wwVG9J5aTbaBDKw9OQuaTKh9A9Z5Q4WwQk2aRWd7gDvEI6nNcP89cl5NEzUdWWSuNJSIvmKvjkHgTPsKiX564Q7rd",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxR5DvVv1UbFJXBwZAgO98s8YEnTJAgiICBjOBstQ3MtBXXOvoSaPu94TGVEMOu1RUuLKmlkv7gfQIYFbjyp7e7UztATTWeBjwvG8etwATk6jmnWVnWEu6C9I6KHJjFZvfnf47uMkCRo5qFUJoYdMVmywlp4mndae0seMMZ4xBce6bjMvd2LjTrCjiNyE9SYlLO71FhlQTUjFnmlmcKuxTlfyqdA22NP6mAHVECmJIalynn5pihJomMlWfdCpXHQOEL2MGVfD82bEia3JFv9Ohx8EXJD9hGWMsRaxMkSlQKN4F579Idkv9L5W9x4lnacl380hbTMo89ANBLGlG75kmFVsDUIj0AoC3xV3ouJmb1URomSuKHke1Yd5eXVxpDGkKEDV9Do5E5AgGYckFrnuay7SEqT15UyshzM0DD38F7cH7tgkfyMx9TlF5tw1Om2Hjy9fIRS4atHBlZsUXNM80hzmvy0JFg9cSqsT4E7fpRaXvMzmzfovwZjjmrlXFYYFZAnDIZKMrYRh9JSx1fsY94g9KDeY5kXNRLYWUe5C9QPh3qCEGK6GDj9NEIjvrQ9wwVG9J5aTbaBDKw9OQuaTKh9A9Z5Q4WwQk2aRWd7gDvEI6nNcP89cl5NEzUdWWSuNJSIvmKvjkHgTPsKiX564Q7rd",
+      "estimatedCost": 8
+    },
+    {
+      "id": "charging_module",
+      "name": "LiPo Charging Module",
+      "pins": [
+        "IN+",
+        "IN-",
+        "OUT+",
+        "OUT-"
+      ],
+      "type": "power",
+      "partId": "9cc5c40b-e0b1-4042-b750-7ef0bf64047d",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=TP4056+Micro+USB+LiPo+Charger&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://cdn-shop.adafruit.com/640x480/1304-06.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "IN+,IN-,BAT+,BAT-,OUT+,OUT-"
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B08FSRV7GS?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$5.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005008339612132.html?pdp_npi=6%40dis%21USD%212.31%212.19%21%21%2115.69%2114.90%21%40212a7b8d17793253853108147e0eae%2112000044654275102%21affd%21%21%21%211%210%21",
+            "price": "$2.19",
+            "vendor": "AliExpress"
+          },
+          {
+            "url": "https://www.adafruit.com/product/1304",
+            "price": "$5.95",
+            "vendor": "Adafruit"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B07S5ZV8FD?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$9.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.amazon.com/dp/B00LTQU2RK?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$7.79",
+            "vendor": "Amazon"
+          }
+        ],
+        "documentationUrls": [
+          {
+            "url": "https://www.adafruit.com/product/1304",
+            "title": "Product Page (Adafruit)"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B08FSRV7GS?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "26x17x5mm",
+      "description": "Module for charging the LiPo battery via Micro USB.",
+      "productName": "TP4056 Micro USB LiPo Charger",
+      "purchaseUrl": "https://www.adafruit.com/product/1304",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0Jxw5knkbx41DZIZm1f48yABdwSqBpUfAtDEC67ysuapj150NdL3bg9DwjAatSlXcEETTKdKYX0aUoMwiXPW9rwAvXsBzofYIKCzxeRqUdPdPSVwmGku7sh7zbnJ8MCu7KEAolK0hl9AxMMxdDNqkwAE124Vv9qx9PlTqZYXKnQOe8TJII0E5hsftVpykxiV2NOseRxLkJ5B8gXQGUEJeXzXQLfKZivuDU8jgRftst98Trg7KBsnY2Z26sJIieHoLuYVEGiAjTvgWXvdDruurmiCYHj96QvfgySII0FQRzuhCg7HL2Xkvl8jZfPVMNbLRtUnOjYU6IbkUqkoo6vpzAzmRWP0RgRlB7hjXdsrEDXx6zVnjNilXQl4tcoejZFmOR99B9suCYOyeXf4JC14v8PpxNzOLxI09YfT6UfWV3ifCsdpb5f4SPEbuRqUJfgtaMit1wpYuXwwuucJHLgTAMdthxnZ3XNX8YoigCk8qYzIeeOnen7njZapAfxw2jbYfP4a8Zf6vc2EflmwA1EAsL2wNmBnkUCJ2vBPHKhy571bhXskem8NUf0NM2cKj0njuXljGY71lWvdcGCBmPwFuXIHmo1pjvDc10v2UATXaQUZq6MowZ9OJwricyPlwN6ftaRAf1j7si56XSPBXWEqn9OBf5",
+      "estimatedCost": 1.5
+    },
+    {
+      "id": "step_up_converter",
+      "name": "Step-Up Voltage Converter",
+      "pins": [
+        "VIN+",
+        "VIN-",
+        "VOUT+",
+        "VOUT-"
+      ],
+      "type": "power",
+      "partId": "7bd5d177-2f00-48d7-bc40-2ffe2c674997",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=MT3608+DC-DC+Boost+Converter&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "electrical",
+      "imageUrl": "https://m.media-amazon.com/images/I/510GkqLKT+L._SL500_.jpg",
+      "quantity": 1,
+      "research": {
+        "specs": [
+          {
+            "label": "pins",
+            "value": "IN+,IN-,OUT+,OUT-"
+          }
+        ],
+        "sourcing": [
+          {
+            "url": "https://www.amazon.com/dp/B089JYBF25?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+            "price": "$6.99",
+            "vendor": "Amazon"
+          },
+          {
+            "url": "https://www.aliexpress.com/item/1005007037800897.html?pdp_npi=6%40dis%21USD%2112.01%216.01%21%21%2181.20%2140.60%21%402140da8b17793344887287990e0f4d%2112000039179115475%21affd%21%21%21%211%210%21",
+            "price": "$6.01",
+            "vendor": "AliExpress"
+          }
+        ]
+      },
+      "amazonUrl": "https://www.amazon.com/dp/B089JYBF25?tag=blueprintam-20&linkCode=osi&th=1&psc=1",
+      "dimensions": "37x17x7mm",
+      "description": "DC-DC boost converter to step up battery voltage to 5V.",
+      "productName": "MT3608 DC-DC Boost Converter",
+      "purchaseUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRURc0l0S1P188RqxdKQXl61T15Z3tLRZNsqa6foqthLHEE2GOSerGuPG2P8fLD8OUbMqM7rBRaiy02XjVU59bEuP1PpmFZtcC8QI6ERdXTf1My2lDVOKwiqA5lyH7rxCDRI66knHNkEpojRUo9IbSF3vgifNj6s6CvFDeZq0OkI6UanbcnA0mdQMo4f06wjkq0TZ0SxzKXONU72EtcjnkC6GDqr8gx0fkXnm3wIw6iQMxiYeOPntjKuXL7f0Cto5QeruQTMBWj5hOaHuHrohkzxtQ9Qxpa4BfbfVYbbGhkW19HFXUANwppDibtbRQgu1KjOZkq5qgqwgybCEQrwmNswuEHDsYtGboaLJS1SGAoY8LibaTpuFWPGyItcV8jsLJv6lDIrCwBKnke60Ch2PCnOfLy4GqcJLlFwl3nhoY67Y47weUgSKxHUxlp3qNMsSvjrWzEIsfRbziKoGyg0BDY0LBwOGKhYFWiHy6ZVHkJvNoagPdotKUeEjTdjRsjDbqRcgQKq5dQ3nYGAr5Ua4Tqz8EARJeof0OhkIrXwpqWPxhsvfRNxK8DWlP2Uwdv6SQq3NGIJ39vGIxXwWgmxyotcJ8drABTzSYLfBAVUPdU7YguTKzOohtQuQnw1unGtllqPLdz4O2yUJh8c4EOkXsJt",
+      "aliexpressUrl": "https://s.click.aliexpress.com/s/fwx308cRD9Eny963e3KDdYxyIpNj8TXVr7saiF9Um5rMUg1kZtJALLnfa2LNXtiVgnxdD8Og6MmvwBoxhnSYQGM6r0c08U4TfX8DFGo7vviCuu3q62Q60OAhRZcqm3G8PtwM69xY7TOEWRrvulP5ukZQ4uQbBBtaVsdr6EffAqVmp3O5GyUANU2DoA3dJufNhDfh7KOlLgKIvRVhDxRESHLmea6fTE26gLUqKEUuuizJiLENrCbax94DZHDu8WhaXM9vQ86gzlqceNPO5w3vwXm4VrBF3x2lAMEl06wgNdTSMiT7cNG4HIdW0JxRURc0l0S1P188RqxdKQXl61T15Z3tLRZNsqa6foqthLHEE2GOSerGuPG2P8fLD8OUbMqM7rBRaiy02XjVU59bEuP1PpmFZtcC8QI6ERdXTf1My2lDVOKwiqA5lyH7rxCDRI66knHNkEpojRUo9IbSF3vgifNj6s6CvFDeZq0OkI6UanbcnA0mdQMo4f06wjkq0TZ0SxzKXONU72EtcjnkC6GDqr8gx0fkXnm3wIw6iQMxiYeOPntjKuXL7f0Cto5QeruQTMBWj5hOaHuHrohkzxtQ9Qxpa4BfbfVYbbGhkW19HFXUANwppDibtbRQgu1KjOZkq5qgqwgybCEQrwmNswuEHDsYtGboaLJS1SGAoY8LibaTpuFWPGyItcV8jsLJv6lDIrCwBKnke60Ch2PCnOfLy4GqcJLlFwl3nhoY67Y47weUgSKxHUxlp3qNMsSvjrWzEIsfRbziKoGyg0BDY0LBwOGKhYFWiHy6ZVHkJvNoagPdotKUeEjTdjRsjDbqRcgQKq5dQ3nYGAr5Ua4Tqz8EARJeof0OhkIrXwpqWPxhsvfRNxK8DWlP2Uwdv6SQq3NGIJ39vGIxXwWgmxyotcJ8drABTzSYLfBAVUPdU7YguTKzOohtQuQnw1unGtllqPLdz4O2yUJh8c4EOkXsJt",
+      "estimatedCost": 1.5
+    },
+    {
+      "id": "main_body_chassis",
+      "name": "Main Body Chassis",
+      "type": "structural",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Main+Body+Chassis&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "dimensions": "150x100x80mm",
+      "description": "Central chassis designed to wrap around a standard water bottle, providing mounting points for legs and internal electronics.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PETG+filament",
+      "estimatedCost": 8,
+      "printSettings": "25% infill, 0.2mm layer"
+    },
+    {
+      "id": "controller_mount",
+      "name": "Controller Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PLA",
+      "quantity": 1,
+      "mountsFor": "main_controller",
+      "dimensions": "40x25x5mm",
+      "description": "Mounting plate for the main microcontroller, integrating into the main chassis.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PLA+filament",
+      "estimatedCost": 0.5,
+      "printSettings": "20% infill, 0.2mm layer"
+    },
+    {
+      "id": "servo_driver_mount",
+      "name": "Servo Driver Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PLA",
+      "quantity": 1,
+      "mountsFor": "motor_driver_pca9685",
+      "dimensions": "65x28x5mm",
+      "description": "Mounting plate for the servo motor driver, attaching to the main chassis.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PLA+filament",
+      "estimatedCost": 0.5,
+      "printSettings": "20% infill, 0.2mm layer"
+    },
+    {
+      "id": "fl_hip_servo_mount",
+      "name": "Front-Left Hip Servo Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "fl_hip_servo",
+      "dimensions": "35x25x15mm",
+      "description": "Mount for the front-left hip servo, connecting to the main chassis.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PETG+filament",
+      "estimatedCost": 0.75,
+      "printSettings": "30% infill, 0.2mm layer"
+    },
+    {
+      "id": "fr_hip_servo_mount",
+      "name": "Front-Right Hip Servo Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "fr_hip_servo",
+      "dimensions": "35x25x15mm",
+      "description": "Mount for the front-right hip servo, connecting to the main chassis.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PETG+filament",
+      "estimatedCost": 0.75,
+      "printSettings": "30% infill, 0.2mm layer"
+    },
+    {
+      "id": "bl_hip_servo_mount",
+      "name": "Back-Left Hip Servo Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "bl_hip_servo",
+      "dimensions": "35x25x15mm",
+      "description": "Mount for the back-left hip servo, connecting to the main chassis.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PETG+filament",
+      "estimatedCost": 0.75,
+      "printSettings": "30% infill, 0.2mm layer"
+    },
+    {
+      "id": "br_hip_servo_mount",
+      "name": "Back-Right Hip Servo Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "br_hip_servo",
+      "dimensions": "35x25x15mm",
+      "description": "Mount for the back-right hip servo, connecting to the main chassis.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PETG+filament",
+      "estimatedCost": 0.75,
+      "printSettings": "30% infill, 0.2mm layer"
+    },
+    {
+      "id": "fl_upper_leg",
+      "name": "Front-Left Upper Leg",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Front-Left+Upper+Leg&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "fl_knee_servo",
+      "dimensions": "40x15x10mm",
+      "description": "Articulated upper leg segment for the front-left leg, connects hip servo to knee servo.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PETG+filament",
+      "estimatedCost": 1,
+      "printSettings": "30% infill, 0.2mm layer"
+    },
+    {
+      "id": "fr_upper_leg",
+      "name": "Front-Right Upper Leg",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Front-Right+Upper+Leg&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "fr_knee_servo",
+      "dimensions": "40x15x10mm",
+      "description": "Articulated upper leg segment for the front-right leg, connects hip servo to knee servo.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PETG+filament",
+      "estimatedCost": 1,
+      "printSettings": "30% infill, 0.2mm layer"
+    },
+    {
+      "id": "bl_upper_leg",
+      "name": "Back-Left Upper Leg",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Back-Left+Upper+Leg&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "bl_knee_servo",
+      "dimensions": "40x15x10mm",
+      "description": "Articulated upper leg segment for the back-left leg, connects hip servo to knee servo.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PETG+filament",
+      "estimatedCost": 1,
+      "printSettings": "30% infill, 0.2mm layer"
+    },
+    {
+      "id": "br_upper_leg",
+      "name": "Back-Right Upper Leg",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Back-Right+Upper+Leg&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "mountsFor": "br_knee_servo",
+      "dimensions": "40x15x10mm",
+      "description": "Articulated upper leg segment for the back-right leg, connects hip servo to knee servo.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PETG+filament",
+      "estimatedCost": 1,
+      "printSettings": "30% infill, 0.2mm layer"
+    },
+    {
+      "id": "fl_lower_leg",
+      "name": "Front-Left Lower Leg",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Front-Left+Lower+Leg&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "dimensions": "50x10x10mm",
+      "description": "Articulated lower leg segment for the front-left leg, attaches to knee servo.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PETG+filament",
+      "estimatedCost": 0.75,
+      "printSettings": "30% infill, 0.2mm layer"
+    },
+    {
+      "id": "fr_lower_leg",
+      "name": "Front-Right Lower Leg",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Front-Right+Lower+Leg&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "dimensions": "50x10x10mm",
+      "description": "Articulated lower leg segment for the front-right leg, attaches to knee servo.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PETG+filament",
+      "estimatedCost": 0.75,
+      "printSettings": "30% infill, 0.2mm layer"
+    },
+    {
+      "id": "bl_lower_leg",
+      "name": "Back-Left Lower Leg",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Back-Left+Lower+Leg&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "dimensions": "50x10x10mm",
+      "description": "Articulated lower leg segment for the back-left leg, attaches to knee servo.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PETG+filament",
+      "estimatedCost": 0.75,
+      "printSettings": "30% infill, 0.2mm layer"
+    },
+    {
+      "id": "br_lower_leg",
+      "name": "Back-Right Lower Leg",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Back-Right+Lower+Leg&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "PETG",
+      "quantity": 1,
+      "dimensions": "50x10x10mm",
+      "description": "Articulated lower leg segment for the back-right leg, attaches to knee servo.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PETG+filament",
+      "estimatedCost": 0.75,
+      "printSettings": "30% infill, 0.2mm layer"
+    },
+    {
+      "id": "fl_foot_pad",
+      "name": "Front-Left Foot Pad",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Front-Left+Foot+Pad&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "TPU",
+      "quantity": 1,
+      "dimensions": "15x15x5mm",
+      "description": "Small foot pad for the front-left lower leg, providing grip and stability.",
+      "purchaseUrl": "https://www.amazon.com/s?k=TPU+filament",
+      "estimatedCost": 0.25,
+      "printSettings": "100% infill, 0.2mm layer"
+    },
+    {
+      "id": "fr_foot_pad",
+      "name": "Front-Right Foot Pad",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Front-Right+Foot+Pad&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "TPU",
+      "quantity": 1,
+      "dimensions": "15x15x5mm",
+      "description": "Small foot pad for the front-right lower leg, providing grip and stability.",
+      "purchaseUrl": "https://www.amazon.com/s?k=TPU+filament",
+      "estimatedCost": 0.25,
+      "printSettings": "100% infill, 0.2mm layer"
+    },
+    {
+      "id": "bl_foot_pad",
+      "name": "Back-Left Foot Pad",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Back-Left+Foot+Pad&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "TPU",
+      "quantity": 1,
+      "dimensions": "15x15x5mm",
+      "description": "Small foot pad for the back-left lower leg, providing grip and stability.",
+      "purchaseUrl": "https://www.amazon.com/s?k=TPU+filament",
+      "estimatedCost": 0.25,
+      "printSettings": "100% infill, 0.2mm layer"
+    },
+    {
+      "id": "br_foot_pad",
+      "name": "Back-Right Foot Pad",
+      "type": "mechanism",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Back-Right+Foot+Pad&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "TPU",
+      "quantity": 1,
+      "dimensions": "15x15x5mm",
+      "description": "Small foot pad for the back-right lower leg, providing grip and stability.",
+      "purchaseUrl": "https://www.amazon.com/s?k=TPU+filament",
+      "estimatedCost": 0.25,
+      "printSettings": "100% infill, 0.2mm layer"
+    },
+    {
+      "id": "ultrasonic_sensor_mount",
+      "name": "Ultrasonic Sensor Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PLA",
+      "quantity": 1,
+      "mountsFor": "ultrasonic_front",
+      "dimensions": "45x25x15mm",
+      "description": "Housing for the front ultrasonic sensor, providing obstacle detection.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PLA+filament",
+      "estimatedCost": 0.5,
+      "printSettings": "20% infill, 0.2mm layer"
+    },
+    {
+      "id": "water_level_sensor_mount",
+      "name": "Water Level Sensor Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PLA",
+      "quantity": 1,
+      "mountsFor": "water_level_sensor",
+      "dimensions": "20x15x5mm",
+      "description": "Mounting clip for the water level sensor, designed to attach to the inside of the water bottle.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PLA+filament",
+      "estimatedCost": 0.25,
+      "printSettings": "20% infill, 0.2mm layer"
+    },
+    {
+      "id": "rtc_module_mount",
+      "name": "RTC Module Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PLA",
+      "quantity": 1,
+      "mountsFor": "rtc_module",
+      "dimensions": "25x20x5mm",
+      "description": "Small mounting plate for the RTC module, attaching inside the main chassis.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PLA+filament",
+      "estimatedCost": 0.25,
+      "printSettings": "20% infill, 0.2mm layer"
+    },
+    {
+      "id": "battery_holder",
+      "name": "Battery Holder",
+      "type": "enclosure",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Battery+Holder&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "mechanical",
+      "material": "PLA",
+      "quantity": 1,
+      "mountsFor": "lipo_battery",
+      "dimensions": "60x30x15mm",
+      "description": "Enclosure for the LiPo battery, securing it within the main chassis.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PLA+filament",
+      "estimatedCost": 1,
+      "printSettings": "20% infill, 0.2mm layer"
+    },
+    {
+      "id": "charging_module_mount",
+      "name": "Charging Module Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PLA",
+      "quantity": 1,
+      "mountsFor": "charging_module",
+      "dimensions": "30x20x5mm",
+      "description": "Mounting plate for the LiPo charging module, integrated into the main chassis.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PLA+filament",
+      "estimatedCost": 0.25,
+      "printSettings": "20% infill, 0.2mm layer"
+    },
+    {
+      "id": "step_up_converter_mount",
+      "name": "Step-Up Converter Mount",
+      "type": "3d_printed",
+      "category": "mechanical",
+      "material": "PLA",
+      "quantity": 1,
+      "mountsFor": "step_up_converter",
+      "dimensions": "25x15x5mm",
+      "description": "Mounting plate for the step-up voltage converter, integrated into the main chassis.",
+      "purchaseUrl": "https://www.amazon.com/s?k=PLA+filament",
+      "estimatedCost": 0.25,
+      "printSettings": "20% infill, 0.2mm layer"
+    },
+    {
+      "id": "m3_screw_set",
+      "name": "M3 Mounting Screws",
+      "type": "misc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=M3x8mm+Phillips+Head+Screws&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "misc",
+      "quantity": 30,
+      "dimensions": "M3x8mm",
+      "description": "Assortment of M3 screws for mounting servos, electronics, and assembling 3D printed parts.",
+      "productName": "M3x8mm Phillips Head Screws",
+      "purchaseUrl": "https://www.amazon.com/s?k=m3+screws+assortment",
+      "estimatedCost": 0.05
+    },
+    {
+      "id": "m3_nut_set",
+      "name": "M3 Nuts",
+      "type": "misc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=M3+Hex+Nuts&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "misc",
+      "quantity": 15,
+      "dimensions": "M3",
+      "description": "Standard M3 hex nuts for use with M3 screws.",
+      "productName": "M3 Hex Nuts",
+      "purchaseUrl": "https://www.amazon.com/s?k=m3+hex+nuts",
+      "estimatedCost": 0.03
+    },
+    {
+      "id": "servo_horn_screws",
+      "name": "Servo Horn Screws",
+      "type": "misc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=Servo+Screw+Assortment&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "misc",
+      "quantity": 8,
+      "dimensions": "M2x6mm",
+      "description": "Small screws typically included with servos for attaching horns to servo shafts.",
+      "productName": "Servo Screw Assortment",
+      "purchaseUrl": "https://www.amazon.com/s?k=micro+servo+screws",
+      "estimatedCost": 0.01
+    },
+    {
+      "id": "heat_set_inserts",
+      "name": "Heat-Set Inserts",
+      "type": "misc",
+      "ebayUrl": "https://www.ebay.com/sch/i.html?_nkw=M3+Heat+Set+Threaded+Inserts&_sacat=0&_from=R40&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339153059&customid=blueprint&toolid=10001&mkevt=1",
+      "category": "misc",
+      "quantity": 20,
+      "dimensions": "M3",
+      "description": "Brass heat-set inserts for creating strong, reusable threads in 3D-printed parts.",
+      "productName": "M3 Heat Set Threaded Inserts",
+      "purchaseUrl": "https://www.amazon.com/s?k=m3+heat+set+inserts",
+      "estimatedCost": 0.1
+    }
+  ],
+  "notes": [
+    "walking mechanism",
+    "timed reminders",
+    "water level detection"
+  ],
+  "projectName": "Walking Waterbottle",
+  "originalPrompt": "waterbottle that walks to me when its time to drink water",
+  "instructionSteps": [
+    {
+      "id": "fabricate",
+      "subSteps": [
+        {
+          "id": "fabricate_1",
+          "title": "3D print all structural and mounting components",
+          "partIds": [
+            "main_body_chassis",
+            "controller_mount",
+            "servo_driver_mount",
+            "fl_hip_servo_mount",
+            "fr_hip_servo_mount",
+            "bl_hip_servo_mount",
+            "br_hip_servo_mount",
+            "ultrasonic_sensor_mount",
+            "water_level_sensor_mount",
+            "rtc_module_mount",
+            "battery_holder",
+            "charging_module_mount",
+            "step_up_converter_mount"
+          ]
+        },
+        {
+          "id": "fabricate_2",
+          "title": "3D print all leg and foot components",
+          "partIds": [
+            "fl_upper_leg",
+            "fr_upper_leg",
+            "bl_upper_leg",
+            "br_upper_leg",
+            "fl_lower_leg",
+            "fr_lower_leg",
+            "bl_lower_leg",
+            "br_lower_leg",
+            "fl_foot_pad",
+            "fr_foot_pad",
+            "bl_foot_pad",
+            "br_foot_pad"
+          ]
+        },
+        {
+          "id": "fabricate_3",
+          "title": "Clean and deburr all 3D printed parts",
+          "partIds": [
+            "main_body_chassis",
+            "controller_mount",
+            "servo_driver_mount",
+            "fl_hip_servo_mount",
+            "fr_hip_servo_mount",
+            "bl_hip_servo_mount",
+            "br_hip_servo_mount",
+            "fl_upper_leg",
+            "fr_upper_leg",
+            "bl_upper_leg",
+            "br_upper_leg",
+            "fl_lower_leg",
+            "fr_lower_leg",
+            "bl_lower_leg",
+            "br_lower_leg",
+            "fl_foot_pad",
+            "fr_foot_pad",
+            "bl_foot_pad",
+            "br_foot_pad",
+            "ultrasonic_sensor_mount",
+            "water_level_sensor_mount",
+            "rtc_module_mount",
+            "battery_holder",
+            "charging_module_mount",
+            "step_up_converter_mount"
+          ]
+        },
+        {
+          "id": "fabricate_4",
+          "title": "Install heat-set inserts into designated holes on printed parts",
+          "partIds": [
+            "heat_set_inserts",
+            "main_body_chassis",
+            "controller_mount",
+            "servo_driver_mount",
+            "fl_hip_servo_mount",
+            "fr_hip_servo_mount",
+            "bl_hip_servo_mount",
+            "br_hip_servo_mount",
+            "fl_upper_leg",
+            "fr_upper_leg",
+            "bl_upper_leg",
+            "br_upper_leg",
+            "fl_lower_leg",
+            "fr_lower_leg",
+            "bl_lower_leg",
+            "br_lower_leg",
+            "ultrasonic_sensor_mount",
+            "water_level_sensor_mount",
+            "rtc_module_mount",
+            "battery_holder",
+            "charging_module_mount",
+            "step_up_converter_mount"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wire",
+      "subSteps": [
+        {
+          "id": "wire_1",
+          "title": "Wire the LiPo battery to the charging module and then to the step-up converter",
+          "partIds": [
+            "lipo_battery",
+            "charging_module",
+            "step_up_converter"
+          ]
+        },
+        {
+          "id": "wire_2",
+          "title": "Connect the step-up converter's output to the Main Controller, Servo Motor Driver (VCC), Ultrasonic Sensor, Water Level Sensor, and RTC Module",
+          "partIds": [
+            "step_up_converter",
+            "main_controller",
+            "motor_driver_pca9685",
+            "ultrasonic_front",
+            "water_level_sensor",
+            "rtc_module"
+          ]
+        },
+        {
+          "id": "wire_3",
+          "title": "Wire Main Controller's I2C pins (SDA, SCL) to Servo Motor Driver and RTC Module",
+          "partIds": [
+            "main_controller",
+            "motor_driver_pca9685",
+            "rtc_module"
+          ]
+        },
+        {
+          "id": "wire_4",
+          "title": "Connect Main Controller's GPIO pins to Ultrasonic Sensor (Trig, Echo) and Water Level Sensor (OUT)",
+          "partIds": [
+            "main_controller",
+            "ultrasonic_front",
+            "water_level_sensor"
+          ]
+        },
+        {
+          "id": "wire_5",
+          "title": "Wire all 8 servos' PWM signals to the Servo Motor Driver's PWM outputs",
+          "partIds": [
+            "motor_driver_pca9685",
+            "fl_hip_servo",
+            "fl_knee_servo",
+            "fr_hip_servo",
+            "fr_knee_servo",
+            "bl_hip_servo",
+            "bl_knee_servo",
+            "br_hip_servo",
+            "br_knee_servo"
+          ]
+        },
+        {
+          "id": "wire_6",
+          "title": "Connect all 8 servos' VCC and GND pins to the Servo Motor Driver's V+ and GND power rails",
+          "partIds": [
+            "motor_driver_pca9685",
+            "fl_hip_servo",
+            "fl_knee_servo",
+            "fr_hip_servo",
+            "fr_knee_servo",
+            "bl_hip_servo",
+            "bl_knee_servo",
+            "br_hip_servo",
+            "br_knee_servo"
+          ]
+        },
+        {
+          "id": "wire_7",
+          "title": "Perform continuity and power checks on all wired connections",
+          "partIds": []
+        }
+      ]
+    },
+    {
+      "id": "bringup",
+      "subSteps": [
+        {
+          "id": "bringup_1",
+          "title": "Upload basic test firmware to the Main Controller to verify power and communication",
+          "partIds": [
+            "main_controller"
+          ]
+        },
+        {
+          "id": "bringup_2",
+          "title": "Verify I2C device recognition for Servo Motor Driver and RTC Module",
+          "partIds": [
+            "main_controller",
+            "motor_driver_pca9685",
+            "rtc_module"
+          ]
+        },
+        {
+          "id": "bringup_3",
+          "title": "Test individual servo movements through the Servo Motor Driver",
+          "partIds": [
+            "motor_driver_pca9685",
+            "fl_hip_servo",
+            "fl_knee_servo",
+            "fr_hip_servo",
+            "fr_knee_servo",
+            "bl_hip_servo",
+            "bl_knee_servo",
+            "br_hip_servo",
+            "br_knee_servo"
+          ]
+        },
+        {
+          "id": "bringup_4",
+          "title": "Test Ultrasonic Sensor for distance readings",
+          "partIds": [
+            "main_controller",
+            "ultrasonic_front"
+          ]
+        },
+        {
+          "id": "bringup_5",
+          "title": "Test Water Level Sensor for analog output readings",
+          "partIds": [
+            "main_controller",
+            "water_level_sensor"
+          ]
+        },
+        {
+          "id": "bringup_6",
+          "title": "Verify RTC Module functionality (timekeeping)",
+          "partIds": [
+            "main_controller",
+            "rtc_module"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assemble",
+      "subSteps": [
+        {
+          "id": "assemble_1",
+          "title": "Mount the Main Controller, Servo Motor Driver, and all sensor modules into their respective 3D printed mounts",
+          "partIds": [
+            "main_controller",
+            "controller_mount",
+            "motor_driver_pca9685",
+            "servo_driver_mount",
+            "ultrasonic_front",
+            "ultrasonic_sensor_mount",
+            "water_level_sensor",
+            "water_level_sensor_mount",
+            "rtc_module",
+            "rtc_module_mount"
+          ]
+        },
+        {
+          "id": "assemble_2",
+          "title": "Mount all hip servos into their hip servo mounts",
+          "partIds": [
+            "fl_hip_servo",
+            "fl_hip_servo_mount",
+            "fr_hip_servo",
+            "fr_hip_servo_mount",
+            "bl_hip_servo",
+            "bl_hip_servo_mount",
+            "br_hip_servo",
+            "br_hip_servo_mount"
+          ]
+        },
+        {
+          "id": "assemble_3",
+          "title": "Attach the LiPo Battery, Charging Module, and Step-Up Converter into their mounts",
+          "partIds": [
+            "lipo_battery",
+            "battery_holder",
+            "charging_module",
+            "charging_module_mount",
+            "step_up_converter",
+            "step_up_converter_mount"
+          ]
+        },
+        {
+          "id": "assemble_4",
+          "title": "Secure all mounted electronics and power components to the Main Body Chassis using M3 screws and nuts",
+          "partIds": [
+            "main_body_chassis",
+            "controller_mount",
+            "servo_driver_mount",
+            "fl_hip_servo_mount",
+            "fr_hip_servo_mount",
+            "bl_hip_servo_mount",
+            "br_hip_servo_mount",
+            "ultrasonic_sensor_mount",
+            "water_level_sensor_mount",
+            "rtc_module_mount",
+            "battery_holder",
+            "charging_module_mount",
+            "step_up_converter_mount",
+            "m3_screw_set",
+            "m3_nut_set"
+          ]
+        },
+        {
+          "id": "assemble_5",
+          "title": "Assemble the leg mechanisms: attach upper legs to hip servos, knee servos to upper legs, lower legs to knee servos, and foot pads to lower legs using servo horn screws and M3 bolts",
+          "partIds": [
+            "fl_upper_leg",
+            "fr_upper_leg",
+            "bl_upper_leg",
+            "br_upper_leg",
+            "fl_lower_leg",
+            "fr_lower_leg",
+            "bl_lower_leg",
+            "br_lower_leg",
+            "fl_foot_pad",
+            "fr_foot_pad",
+            "bl_foot_pad",
+            "br_foot_pad",
+            "fl_hip_servo",
+            "fl_knee_servo",
+            "fr_hip_servo",
+            "fr_knee_servo",
+            "bl_hip_servo",
+            "bl_knee_servo",
+            "br_hip_servo",
+            "br_knee_servo",
+            "servo_horn_screws",
+            "m3_screw_set"
+          ]
+        },
+        {
+          "id": "assemble_6",
+          "title": "Perform final cable routing, secure wires with zip ties or tape, and ensure strain relief",
+          "partIds": []
+        },
+        {
+          "id": "assemble_7",
+          "title": "Execute a full system test, verifying all functions (walking, sensing, reminders)",
+          "partIds": []
+        }
+      ]
+    }
+  ],
+  "projectDescription": "A hexapod walking water bottle, powered by an ESP32 microcontroller and multiple servo motors, delivers timed hydration reminders. It detects water levels and navigates using an ultrasonic sensor to reach the user.",
+  "instructionPreamble": {
+    "tools": [
+      "3D printer (PETG and TPU capable)",
+      "Deburring tool",
+      "Soldering iron (for heat-set inserts)",
+      "M3 hex key",
+      "Small Phillips head screwdriver",
+      "Wire strippers",
+      "Multimeter",
+      "USB to serial adapter (for MCU programming, if not built-in)"
+    ],
+    "assumptions": [
+      "Basic 3D printing knowledge and printer operation",
+      "Familiarity with basic electronics wiring and safe handling practices",
+      "Computer with Arduino IDE or similar platform for firmware upload",
+      "Basic understanding of I2C and PWM communication protocols"
+    ]
+  },
+  "electricalConnections": [
+    {
+      "type": "power",
+      "label": "Battery to Charger IN+",
+      "source": "lipo_battery",
+      "target": "charging_module",
+      "current": "1A",
+      "voltage": "3.7V"
+    },
+    {
+      "type": "power",
+      "label": "Battery to Charger IN-",
+      "source": "lipo_battery",
+      "target": "charging_module",
+      "current": "1A",
+      "voltage": "3.7V"
+    },
+    {
+      "type": "power",
+      "label": "Charger OUT+ to Step-Up VIN+",
+      "source": "charging_module",
+      "target": "step_up_converter",
+      "current": "1A",
+      "voltage": "3.7V"
+    },
+    {
+      "type": "power",
+      "label": "Charger OUT- to Step-Up VIN-",
+      "source": "charging_module",
+      "target": "step_up_converter",
+      "current": "1A",
+      "voltage": "3.7V"
+    },
+    {
+      "type": "power",
+      "label": "Step-Up VOUT+ to Main Controller VIN",
+      "source": "step_up_converter",
+      "target": "main_controller",
+      "current": "500mA",
+      "voltage": "5V"
+    },
+    {
+      "type": "power",
+      "label": "Step-Up VOUT- to Main Controller GND",
+      "source": "step_up_converter",
+      "target": "main_controller",
+      "current": "500mA",
+      "voltage": "5V"
+    },
+    {
+      "type": "power",
+      "label": "Step-Up VOUT+ to Motor Driver VCC",
+      "source": "step_up_converter",
+      "target": "motor_driver_pca9685",
+      "current": "100mA",
+      "voltage": "5V"
+    },
+    {
+      "type": "power",
+      "label": "Step-Up VOUT- to Motor Driver GND",
+      "source": "step_up_converter",
+      "target": "motor_driver_pca9685",
+      "current": "100mA",
+      "voltage": "5V"
+    },
+    {
+      "type": "power",
+      "label": "Step-Up VOUT+ to Motor Driver V+ (Servo Power)",
+      "source": "step_up_converter",
+      "target": "motor_driver_pca9685",
+      "current": "2A",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Step-Up VOUT+ to Ultrasonic VCC",
+      "source": "step_up_converter",
+      "target": "ultrasonic_front",
+      "current": "20mA",
+      "voltage": "5V"
+    },
+    {
+      "type": "power",
+      "label": "Step-Up VOUT- to Ultrasonic GND",
+      "source": "step_up_converter",
+      "target": "ultrasonic_front",
+      "current": "20mA",
+      "voltage": "5V"
+    },
+    {
+      "type": "power",
+      "label": "Step-Up VOUT+ to Water Level Sensor VCC",
+      "source": "step_up_converter",
+      "target": "water_level_sensor",
+      "current": "10mA",
+      "voltage": "5V"
+    },
+    {
+      "type": "power",
+      "label": "Step-Up VOUT- to Water Level Sensor GND",
+      "source": "step_up_converter",
+      "target": "water_level_sensor",
+      "current": "10mA",
+      "voltage": "5V"
+    },
+    {
+      "type": "power",
+      "label": "Step-Up VOUT+ to RTC VCC",
+      "source": "step_up_converter",
+      "target": "rtc_module",
+      "current": "5mA",
+      "voltage": "5V"
+    },
+    {
+      "type": "power",
+      "label": "Step-Up VOUT- to RTC GND",
+      "source": "step_up_converter",
+      "target": "rtc_module",
+      "current": "5mA",
+      "voltage": "5V"
+    },
+    {
+      "type": "data",
+      "label": "MCU SDA to Motor Driver SDA",
+      "source": "main_controller",
+      "target": "motor_driver_pca9685",
+      "protocol": "i2c",
+      "sourcePin": "SDA",
+      "targetPin": "SDA"
+    },
+    {
+      "type": "data",
+      "label": "MCU SCL to Motor Driver SCL",
+      "source": "main_controller",
+      "target": "motor_driver_pca9685",
+      "protocol": "i2c",
+      "sourcePin": "SCL",
+      "targetPin": "SCL"
+    },
+    {
+      "type": "data",
+      "label": "Motor Driver to FL Hip Servo PWM",
+      "source": "motor_driver_pca9685",
+      "target": "fl_hip_servo",
+      "protocol": "pwm",
+      "sourcePin": "PWM0",
+      "targetPin": "PWM"
+    },
+    {
+      "type": "data",
+      "label": "Motor Driver to FL Knee Servo PWM",
+      "source": "motor_driver_pca9685",
+      "target": "fl_knee_servo",
+      "protocol": "pwm",
+      "sourcePin": "PWM1",
+      "targetPin": "PWM"
+    },
+    {
+      "type": "data",
+      "label": "Motor Driver to FR Hip Servo PWM",
+      "source": "motor_driver_pca9685",
+      "target": "fr_hip_servo",
+      "protocol": "pwm",
+      "sourcePin": "PWM2",
+      "targetPin": "PWM"
+    },
+    {
+      "type": "data",
+      "label": "Motor Driver to FR Knee Servo PWM",
+      "source": "motor_driver_pca9685",
+      "target": "fr_knee_servo",
+      "protocol": "pwm",
+      "sourcePin": "PWM3",
+      "targetPin": "PWM"
+    },
+    {
+      "type": "data",
+      "label": "Motor Driver to BL Hip Servo PWM",
+      "source": "motor_driver_pca9685",
+      "target": "bl_hip_servo",
+      "protocol": "pwm",
+      "sourcePin": "PWM4",
+      "targetPin": "PWM"
+    },
+    {
+      "type": "data",
+      "label": "Motor Driver to BL Knee Servo PWM",
+      "source": "motor_driver_pca9685",
+      "target": "bl_knee_servo",
+      "protocol": "pwm",
+      "sourcePin": "PWM5",
+      "targetPin": "PWM"
+    },
+    {
+      "type": "data",
+      "label": "Motor Driver to BR Hip Servo PWM",
+      "source": "motor_driver_pca9685",
+      "target": "br_hip_servo",
+      "protocol": "pwm",
+      "sourcePin": "PWM6",
+      "targetPin": "PWM"
+    },
+    {
+      "type": "data",
+      "label": "Motor Driver to BR Knee Servo PWM",
+      "source": "motor_driver_pca9685",
+      "target": "br_knee_servo",
+      "protocol": "pwm",
+      "sourcePin": "PWM7",
+      "targetPin": "PWM"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver V+ to FL Hip Servo VCC",
+      "source": "motor_driver_pca9685",
+      "target": "fl_hip_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver GND to FL Hip Servo GND",
+      "source": "motor_driver_pca9685",
+      "target": "fl_hip_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver V+ to FL Knee Servo VCC",
+      "source": "motor_driver_pca9685",
+      "target": "fl_knee_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver GND to FL Knee Servo GND",
+      "source": "motor_driver_pca9685",
+      "target": "fl_knee_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver V+ to FR Hip Servo VCC",
+      "source": "motor_driver_pca9685",
+      "target": "fr_hip_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver GND to FR Hip Servo GND",
+      "source": "motor_driver_pca9685",
+      "target": "fr_hip_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver V+ to FR Knee Servo VCC",
+      "source": "motor_driver_pca9685",
+      "target": "fr_knee_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver GND to FR Knee Servo GND",
+      "source": "motor_driver_pca9685",
+      "target": "fr_knee_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver V+ to BL Hip Servo VCC",
+      "source": "motor_driver_pca9685",
+      "target": "bl_hip_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver GND to BL Hip Servo GND",
+      "source": "motor_driver_pca9685",
+      "target": "bl_hip_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver V+ to BL Knee Servo VCC",
+      "source": "motor_driver_pca9685",
+      "target": "bl_knee_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver GND to BL Knee Servo GND",
+      "source": "motor_driver_pca9685",
+      "target": "bl_knee_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver V+ to BR Hip Servo VCC",
+      "source": "motor_driver_pca9685",
+      "target": "br_hip_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver GND to BR Hip Servo GND",
+      "source": "motor_driver_pca9685",
+      "target": "br_hip_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver V+ to BR Knee Servo VCC",
+      "source": "motor_driver_pca9685",
+      "target": "br_knee_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "power",
+      "label": "Motor Driver GND to BR Knee Servo GND",
+      "source": "motor_driver_pca9685",
+      "target": "br_knee_servo",
+      "current": "500mA",
+      "voltage": "6V"
+    },
+    {
+      "type": "data",
+      "label": "MCU GPIO to Ultrasonic Trig",
+      "source": "main_controller",
+      "target": "ultrasonic_front",
+      "protocol": "gpio",
+      "sourcePin": "GPIO0",
+      "targetPin": "Trig"
+    },
+    {
+      "type": "data",
+      "label": "MCU GPIO to Ultrasonic Echo",
+      "source": "main_controller",
+      "target": "ultrasonic_front",
+      "protocol": "gpio",
+      "sourcePin": "GPIO1",
+      "targetPin": "Echo"
+    },
+    {
+      "type": "data",
+      "label": "MCU GPIO to Water Level Sensor OUT",
+      "source": "main_controller",
+      "target": "water_level_sensor",
+      "protocol": "analog",
+      "sourcePin": "GPIO2",
+      "targetPin": "OUT"
+    },
+    {
+      "type": "data",
+      "label": "MCU SDA to RTC SDA",
+      "source": "main_controller",
+      "target": "rtc_module",
+      "protocol": "i2c",
+      "sourcePin": "SDA",
+      "targetPin": "SDA"
+    },
+    {
+      "type": "data",
+      "label": "MCU SCL to RTC SCL",
+      "source": "main_controller",
+      "target": "rtc_module",
+      "protocol": "i2c",
+      "sourcePin": "SCL",
+      "targetPin": "SCL"
+    }
+  ],
+  "mechanicalConnections": [
+    {
+      "label": "M3 bolts",
+      "source": "controller_mount",
+      "target": "main_body_chassis"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "servo_driver_mount",
+      "target": "main_body_chassis"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "fl_hip_servo_mount",
+      "target": "main_body_chassis"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "fr_hip_servo_mount",
+      "target": "main_body_chassis"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "bl_hip_servo_mount",
+      "target": "main_body_chassis"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "br_hip_servo_mount",
+      "target": "main_body_chassis"
+    },
+    {
+      "label": "servo horn screws",
+      "source": "fl_upper_leg",
+      "target": "fl_hip_servo_mount"
+    },
+    {
+      "label": "servo horn screws",
+      "source": "fr_upper_leg",
+      "target": "fr_hip_servo_mount"
+    },
+    {
+      "label": "servo horn screws",
+      "source": "bl_upper_leg",
+      "target": "bl_hip_servo_mount"
+    },
+    {
+      "label": "servo horn screws",
+      "source": "br_upper_leg",
+      "target": "br_hip_servo_mount"
+    },
+    {
+      "label": "servo horn screws",
+      "source": "fl_lower_leg",
+      "target": "fl_upper_leg"
+    },
+    {
+      "label": "servo horn screws",
+      "source": "fr_lower_leg",
+      "target": "fr_upper_leg"
+    },
+    {
+      "label": "servo horn screws",
+      "source": "bl_lower_leg",
+      "target": "bl_upper_leg"
+    },
+    {
+      "label": "servo horn screws",
+      "source": "br_lower_leg",
+      "target": "br_upper_leg"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "fl_foot_pad",
+      "target": "fl_lower_leg"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "fr_foot_pad",
+      "target": "fr_lower_leg"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "bl_foot_pad",
+      "target": "bl_lower_leg"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "br_foot_pad",
+      "target": "br_lower_leg"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "ultrasonic_sensor_mount",
+      "target": "main_body_chassis"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "water_level_sensor_mount",
+      "target": "main_body_chassis"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "rtc_module_mount",
+      "target": "main_body_chassis"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "battery_holder",
+      "target": "main_body_chassis"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "charging_module_mount",
+      "target": "main_body_chassis"
+    },
+    {
+      "label": "M3 bolts",
+      "source": "step_up_converter_mount",
+      "target": "main_body_chassis"
+    },
+    {
+      "label": "mount",
+      "source": "controller_mount",
+      "target": "main_controller"
+    },
+    {
+      "label": "mount",
+      "source": "servo_driver_mount",
+      "target": "motor_driver_pca9685"
+    },
+    {
+      "label": "mount",
+      "source": "fl_hip_servo_mount",
+      "target": "fl_hip_servo"
+    },
+    {
+      "label": "mount",
+      "source": "fr_hip_servo_mount",
+      "target": "fr_hip_servo"
+    },
+    {
+      "label": "mount",
+      "source": "bl_hip_servo_mount",
+      "target": "bl_hip_servo"
+    },
+    {
+      "label": "mount",
+      "source": "br_hip_servo_mount",
+      "target": "br_hip_servo"
+    },
+    {
+      "label": "mount",
+      "source": "fl_upper_leg",
+      "target": "fl_knee_servo"
+    },
+    {
+      "label": "mount",
+      "source": "fr_upper_leg",
+      "target": "fr_knee_servo"
+    },
+    {
+      "label": "mount",
+      "source": "bl_upper_leg",
+      "target": "bl_knee_servo"
+    },
+    {
+      "label": "mount",
+      "source": "br_upper_leg",
+      "target": "br_knee_servo"
+    },
+    {
+      "label": "mount",
+      "source": "ultrasonic_sensor_mount",
+      "target": "ultrasonic_front"
+    },
+    {
+      "label": "mount",
+      "source": "water_level_sensor_mount",
+      "target": "water_level_sensor"
+    },
+    {
+      "label": "mount",
+      "source": "rtc_module_mount",
+      "target": "rtc_module"
+    },
+    {
+      "label": "mount",
+      "source": "battery_holder",
+      "target": "lipo_battery"
+    },
+    {
+      "label": "mount",
+      "source": "charging_module_mount",
+      "target": "charging_module"
+    },
+    {
+      "label": "mount",
+      "source": "step_up_converter_mount",
+      "target": "step_up_converter"
+    }
+  ],
+  "projectId": "57ba4a75-ae55-4de2-bed3-b60911215fcc",
+  "imagePromptSnapshot": {
+    "description": "waterbottle that walks to me when its time to drink water",
+    "tags": [
+      "walking mechanism",
+      "timed reminders",
+      "water level detection"
+    ],
+    "technicalDescription": "A hexapod walking water bottle, powered by an ESP32 microcontroller and multiple servo motors, delivers timed hydration reminders. It detects water levels and navigates using an ultrasonic sensor to reach the user."
+  }
+}

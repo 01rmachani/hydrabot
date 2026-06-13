@@ -1,0 +1,202 @@
+[
+  {
+    "label": "M3 bolts",
+    "source": "controller_mount",
+    "target": "main_body_chassis"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "servo_driver_mount",
+    "target": "main_body_chassis"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "fl_hip_servo_mount",
+    "target": "main_body_chassis"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "fr_hip_servo_mount",
+    "target": "main_body_chassis"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "bl_hip_servo_mount",
+    "target": "main_body_chassis"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "br_hip_servo_mount",
+    "target": "main_body_chassis"
+  },
+  {
+    "label": "servo horn screws",
+    "source": "fl_upper_leg",
+    "target": "fl_hip_servo_mount"
+  },
+  {
+    "label": "servo horn screws",
+    "source": "fr_upper_leg",
+    "target": "fr_hip_servo_mount"
+  },
+  {
+    "label": "servo horn screws",
+    "source": "bl_upper_leg",
+    "target": "bl_hip_servo_mount"
+  },
+  {
+    "label": "servo horn screws",
+    "source": "br_upper_leg",
+    "target": "br_hip_servo_mount"
+  },
+  {
+    "label": "servo horn screws",
+    "source": "fl_lower_leg",
+    "target": "fl_upper_leg"
+  },
+  {
+    "label": "servo horn screws",
+    "source": "fr_lower_leg",
+    "target": "fr_upper_leg"
+  },
+  {
+    "label": "servo horn screws",
+    "source": "bl_lower_leg",
+    "target": "bl_upper_leg"
+  },
+  {
+    "label": "servo horn screws",
+    "source": "br_lower_leg",
+    "target": "br_upper_leg"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "fl_foot_pad",
+    "target": "fl_lower_leg"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "fr_foot_pad",
+    "target": "fr_lower_leg"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "bl_foot_pad",
+    "target": "bl_lower_leg"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "br_foot_pad",
+    "target": "br_lower_leg"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "ultrasonic_sensor_mount",
+    "target": "main_body_chassis"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "water_level_sensor_mount",
+    "target": "main_body_chassis"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "rtc_module_mount",
+    "target": "main_body_chassis"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "battery_holder",
+    "target": "main_body_chassis"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "charging_module_mount",
+    "target": "main_body_chassis"
+  },
+  {
+    "label": "M3 bolts",
+    "source": "step_up_converter_mount",
+    "target": "main_body_chassis"
+  },
+  {
+    "label": "mount",
+    "source": "controller_mount",
+    "target": "main_controller"
+  },
+  {
+    "label": "mount",
+    "source": "servo_driver_mount",
+    "target": "motor_driver_pca9685"
+  },
+  {
+    "label": "mount",
+    "source": "fl_hip_servo_mount",
+    "target": "fl_hip_servo"
+  },
+  {
+    "label": "mount",
+    "source": "fr_hip_servo_mount",
+    "target": "fr_hip_servo"
+  },
+  {
+    "label": "mount",
+    "source": "bl_hip_servo_mount",
+    "target": "bl_hip_servo"
+  },
+  {
+    "label": "mount",
+    "source": "br_hip_servo_mount",
+    "target": "br_hip_servo"
+  },
+  {
+    "label": "mount",
+    "source": "fl_upper_leg",
+    "target": "fl_knee_servo"
+  },
+  {
+    "label": "mount",
+    "source": "fr_upper_leg",
+    "target": "fr_knee_servo"
+  },
+  {
+    "label": "mount",
+    "source": "bl_upper_leg",
+    "target": "bl_knee_servo"
+  },
+  {
+    "label": "mount",
+    "source": "br_upper_leg",
+    "target": "br_knee_servo"
+  },
+  {
+    "label": "mount",
+    "source": "ultrasonic_sensor_mount",
+    "target": "ultrasonic_front"
+  },
+  {
+    "label": "mount",
+    "source": "water_level_sensor_mount",
+    "target": "water_level_sensor"
+  },
+  {
+    "label": "mount",
+    "source": "rtc_module_mount",
+    "target": "rtc_module"
+  },
+  {
+    "label": "mount",
+    "source": "battery_holder",
+    "target": "lipo_battery"
+  },
+  {
+    "label": "mount",
+    "source": "charging_module_mount",
+    "target": "charging_module"
+  },
+  {
+    "label": "mount",
+    "source": "step_up_converter_mount",
+    "target": "step_up_converter"
+  }
+]
